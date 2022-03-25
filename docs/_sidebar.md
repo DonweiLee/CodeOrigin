@@ -22,10 +22,6 @@
 		- 第8章：数据结构入门
 		- 第9章：网络编程
 		- 第10章：反射与内省
-	- 设计模式
-	- JVM虚拟机
-		- JVM运行机制
-		- JAVA垃圾回收以及JVM参数调优
 	- Spring Boot
 	- Spring Cloud
 	- MyBatis Plus
@@ -37,6 +33,11 @@
 	- Oracle
 	- Redis
 	    - Redis复习精讲
+	- Git
+	- 设计模式
+	- JVM虚拟机
+		- JVM运行机制
+		- JAVA垃圾回收以及JVM参数调优
 	- 并发编程
 		- 线程池
 		- 什么是锁
