@@ -27,6 +27,9 @@
 		- JVM运行机制
 		- JAVA垃圾回收以及JVM参数调优
 	- Spring Boot
+	- Spring Cloud
+	- MyBatis Plus
+	- Dubbo
 	- Mysql
 		- 数据库引擎
 		- 事务隔离级别
@@ -34,7 +37,7 @@
 	- Oracle
 	- Redis
 	    - Redis复习精讲
-	- 线程池与锁
+	- 并发编程
 		- 线程池
 		- 什么是锁
 		- 锁升级机制
