@@ -156,7 +156,7 @@ public class test {
 }
 ```
 运行该junit，可输出获取到的连接，说明整合没问题：
-![](image/11531502-2a0d958939bdcde8.png)
+![](11531502-2a0d958939bdcde8.png)
 
 # 三、mp的通用crud:
 **需求：**  
@@ -380,4 +380,4 @@ emplopyeeDao.delete(
 **注**：该案例表示把last_name为tom、age为16的所有用户删除。  
   
 # 总结：
-以上便是mybatis-plus的入门教程，介绍了其如何与spring整合、通用crud的使用、全局策略的配置以及条件构造器的使用，但是这并不是MP的所有内容，其强大不限于此。避免篇幅过长，想了解mybatis-plus的更多用法请参考《[mybatis-plus的使用（进阶）](mybatis-plus的使用（进阶）)》。
+以上便是mybatis-plus的入门教程，介绍了其如何与spring整合、通用crud的使用、全局策略的配置以及条件构造器的使用，但是这并不是MP的所有内容，其强大不限于此。避免篇幅过长，想了解mybatis-plus的更多用法请参考《[mybatis-plus的使用(进阶)](mybatis-plus的使用(进阶).md)》。
