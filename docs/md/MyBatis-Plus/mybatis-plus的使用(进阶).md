@@ -377,7 +377,7 @@ public interface UserDao extends BaseMapper<User> {
 }
 ```
 
-**4、配置逻辑删除：**  
+**4、配置逻辑删除：** 
 需要在spring-dao.xml中做如下配置：  
 首先定义逻辑删除的bean：
 ```xml
