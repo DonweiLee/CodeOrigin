@@ -109,7 +109,6 @@ public class StaticTmporTest {
 ````java
 // static import后可以省略类名直接使用导入的成员
 import static java.lang.Math.abs;
-
 public class StaticTmporTest {
 	public static void main(String[] args) {
 		System.out.println(abs(-100));

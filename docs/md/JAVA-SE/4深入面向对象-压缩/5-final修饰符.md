@@ -31,7 +31,6 @@ public class FinalMethod {
 	public final void foo() { //foo方法为final方法，子类不能覆盖
 	}
 }
-
 class FinalMethodSub extends FinalMethod {
 	public void foo() { // 编译器报错，试图覆盖final方法！
 	}
@@ -50,7 +49,6 @@ class FinalMethodSub extends FinalMethod {
 public final class FinalClass { // FinalClass类为最终类，不能被继承
 
 }
-
 class FinalClassSub extends FinalClass { //报错，试图继承final类！
 
 }
