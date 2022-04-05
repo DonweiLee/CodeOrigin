@@ -92,7 +92,6 @@ while(true) {
 - 如上所示，TCPServer02类，启动一个线程对每个客户端连接进行服务，同时在一个无限循环中接收客户端的请求，并把获得的socket对象存储在集合列表中；
 - ThreadServer类负责处理客户端的请求：
 ````java
-   
 while (true) {
 	//迭代列表中所有socket
 	for (int i=0;i<socketspool.size();i++) {
