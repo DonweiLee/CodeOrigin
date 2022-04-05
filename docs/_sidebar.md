@@ -75,8 +75,8 @@
 		- [PLSQL](/md/Oracle/PLSQL.md)
 		- [Oracle常用函数详解](/md/Oracle/Oracle常用函数详解.md)
 	- Redis
-		- [Redis操作命令]/md/Redis/Redis操作命令.md)
-	    - [Redis精讲]/md/Redis/Redis精讲.md)
+		- [Redis操作命令](/md/Redis/Redis操作命令.md)
+	    - [Redis精讲](/md/Redis/Redis精讲.md)
 	- Git
 	- 设计模式
 	- JVM虚拟机
@@ -96,5 +96,7 @@
 	- ElasticSearch
 	- Linux
 	- Doker
+		- [镜像操作命令](/md/Docker/镜像操作命令.md)
+		- [容器操作命令](/md/Docker/容器操作命令.md)
 	- K8s
 	- Hadoop生态
