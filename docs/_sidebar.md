@@ -73,9 +73,10 @@
 	- Oracle
 		- [合并语句](/md/Oracle/合并语句.md)
 		- [PLSQL](/md/Oracle/PLSQL.md)
-		- [Oracle常用函数详解](/mdOracle/Oracle常用函数详解.md)
+		- [Oracle常用函数详解](/md/Oracle/Oracle常用函数详解.md)
 	- Redis
-	    - Redis复习精讲
+		- [Redis操作命令]/md/Redis/Redis操作命令.md)
+	    - [Redis精讲]/md/Redis/Redis精讲.md)
 	- Git
 	- 设计模式
 	- JVM虚拟机
