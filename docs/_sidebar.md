@@ -1,6 +1,6 @@
 - [:octocat: 首页](/README)
 - :memo: 目录
-	- :coffee: [JAVA基础](/md/JAVA-SE/1数据类型与运算符/1-基本数据类型)
+	- [☕JAVA基础](/md/JAVA-SE/1数据类型与运算符/1-基本数据类型)
 	- Spring Boot
 	- Spring Cloud
 	- MyBatis Plus
