@@ -12,6 +12,7 @@
 
 2.创建用户
 - 由于ElasticSearch可以接收用户输入的脚本并且执行，为了系统安全考虑，需要创建一个单独的用户用来运行ElasticSearch
+
 ````Shell
 1. 创建用户组和用户
  groupadd elsearch
@@ -22,6 +23,7 @@
 
 3.启动
 - 切换用户并启动 elasticsearch
+
 ````Shell
  su elsearch
  cd /opt/elasticsearch-6.2.4/bin/
@@ -30,7 +32,8 @@
 ````
 
 4.测试
-本地curl测试
+- 本地curl测试
+
 ````Shell
  curl 127.0.0.1:9200
 ````
@@ -68,10 +71,10 @@ ERROR：[2] bootstrap checks failed
  vi /etc/security/limits.conf
 ````
 ````
-* soft nofile 65536
-* hard nofile 65536
-* soft nproc 65536
-* hard nproc 65536
+	* soft nofile 65536
+	* hard nofile 65536
+	* soft nproc 65536
+	* hard nproc 65536
 ````
 - 解决第二个错误：
 ````Shell
