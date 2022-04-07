@@ -1,6 +1,6 @@
 - [:octocat: 首页](/README)
 - :memo: 目录
-	- [JAVA基础](/md/JAVA-SE/1数据类型与运算符/1-基本数据类型)
+	- [☕JAVA基础](/md/JAVA-SE/1数据类型与运算符/1-基本数据类型)
 	- Spring Boot
 	- Spring Cloud
 	- MyBatis Plus
@@ -20,7 +20,7 @@
 	    - [Redis精讲](/md/Redis/Redis精讲.md)
 	- Git
 	- Maven
-	- [设计模式](/md/设计模式/单例模式.md)
+	- [🏭设计模式](/md/设计模式/单例模式.md)
 	- JVM虚拟机
 		- JVM运行机制
 		- JAVA垃圾回收以及JVM参数调优
