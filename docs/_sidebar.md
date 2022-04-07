@@ -1,6 +1,6 @@
 - [:octocat: 首页](/README)
 - :memo: 目录
-	- [JAVA基础](/md/JAVA-SE)
+	- [JAVA基础](/md/JAVA-SE/)
 	- Spring Boot
 	- Spring Cloud
 	- MyBatis Plus
