@@ -1,6 +1,6 @@
 # ElasticSearch7.9
 ## 一、安装
-1. 下载
+1.下载
 ````shell
 1. cd /opt
 2. 下载
