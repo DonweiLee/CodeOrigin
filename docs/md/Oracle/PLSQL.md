@@ -8,7 +8,7 @@
 
 **定义记录类型：**
 1. 第一种方式：
-````PLSQL
+````plsql
 declare
 	type emp_record_type is record(
 		v_name varchar2(50),
@@ -21,7 +21,7 @@ begin
 end;
 ````
 2. 第二种方式：
-````PLSQL
+````plsql
 declare
 	emp_record emp%rowtype;
 begin
@@ -29,7 +29,7 @@ end;
 ````
 
 **定义表类型：**
-````PLSQL
+````plsql
 declare
 	type emp_table_type is table of emp%rowtype index of binary_integer;
 	emp_table emp_table_type;
@@ -40,7 +40,7 @@ end;
 ````
 
 **定义可变数组类型：**
-````PLSQL
+````plsql
 declare
 	type strings is varray(10) of varchar2(20);
 	stringlist strings := strings('L','D','W');
@@ -55,7 +55,7 @@ end;
 
 ## 3. PLSQL控制语句
 **IF语句**
-````PLSQL
+````plsql
 begin
 	if <布尔表达式> then
 		--要执行的语句；
@@ -68,7 +68,7 @@ end;
 ````
 
 **CASE语句**
-````PLSQL
+````plsql
 CASE selector
   WHEN expression1 THEN result1
   WHEN expression2 THEN result2
@@ -79,7 +79,7 @@ END CASE;
 
 **循环语句**
 1. 第一种
-````PLSQL
+````plsql
 begin
 	loop
 		--要执行的语句；
@@ -88,7 +88,7 @@ begin
 end;
 ````
 2. 第二种
-````PLSQL
+````plsql
 begin
 	while <布尔表达式> loop
 		--要执行的语句；
@@ -96,14 +96,14 @@ begin
 end;
 ````
 3. 第三种
-````PLSQL
+````plsql
 begin
 	for i in 1 .. 10 loop --i 递增
 		--要执行的语句；
 	end loop;
 end;
 ````
-````PLSQL
+````plsql
 begin
 	for i in reverse 1 .. 10 loop --i 递减
 		--要执行的语句；
@@ -112,14 +112,14 @@ end;
 ````
 4. 第四种 
 FOR ALL语句只适用于dml语句
-````PLSQL
+````plsql
 forall i in 1 .. table.count --需要事先准备好表类型或者数组类型
 	--要执行的DML语句；
 ````
 
 ## 4. 显示游标的声明与使用
 **显示游标的声明与使用**
-````PLSQL
+````plsql
 declare
 	v_name emp.ename%type;
 	v_sal emp.sal%type;
@@ -140,7 +140,7 @@ end;
 ````
 
 **参数化游标**
-````PLSQL
+````plsql
 DECLARE
 	v_ename  emp.ename%TYPE;
 	v_sal   emp.sal%TYPE;
@@ -161,7 +161,7 @@ END;
 ![](image/sp220405_201418.png)
 
 ## 6. 游标的for循环
-````PLSQL
+````plsql
 DECLARE
 	CURSOR emp_cursor IS SELECT empno, ename, sal FROM emp ;
 BEGIN
@@ -177,7 +177,7 @@ END;
 
 ## 7. 游标变量
 **使用游标变量处理不同的查询**
-````PLSQL
+````plsql
 declare
 	v_val varchar2(10);
 	v_id number;
@@ -204,7 +204,7 @@ end;
 ````
 
 ## 8. 创建函数
-````PLSQL
+````plsql
 --创建一个函数
 --自动保存在数据库中
 create function add2num(num1 number,num2 number)
@@ -216,7 +216,7 @@ begin
 	return v_sum;
 end;
 ````
-````PLSQL
+````plsql
 --调用函数
 declare
 	v_sum number;
@@ -236,7 +236,7 @@ end;
 ````
 
 ## 9. 创建存储过程
-````PLSQL
+````plsql
 --创建一个存储过程
 --不是一个事务
 create or replace procedure pro_my(money number,man1 number,man2 number)
@@ -247,7 +247,7 @@ begin
 	commit;
 end;
 ````
-````PLSQL
+````plsql
 --使用存储过程
 begin
 	pro_my(5, 7369, 7499);
@@ -255,7 +255,7 @@ end;
 ````
 
 ## 10. 创建包
-````PLSQL
+````plsql
 --创建包的定义
 create or replace package sc_pack
 is
@@ -269,7 +269,7 @@ is
 	procedure delScore(stuid number,courid number);
 end;
 ````
-````PLSQL
+````plsql
 --创建包的主体
 create or replace package body sc_pack
 is
@@ -304,7 +304,7 @@ is
 	end;
 end;
 ````
-````PLSQL
+````plsql
 --包的使用
 begin
 	dbms_output.put_line(sc_pack.v_version);
@@ -314,7 +314,7 @@ end;
 ````
 
 ## 11. 创建触发器
-````PLSQL
+````plsql
 --当删除emp2这张表的记录时，在另一张表上修改表记录的个数
 --在触发器中，DML语句不要写commit，它的commit时随着事件提交的
 create or replace trigger tri_emp2_count
@@ -324,7 +324,7 @@ begin
 	update emp2_count set e_count=e_count - 1;
 end;
 ````
-````PLSQL
+````plsql
 create or replace trigger tri_emp2_add
 after
 insert on emp2
@@ -332,7 +332,7 @@ begin
 	update emp2_count set e_count=e_count + 1;
 end;
 ````
-````PLSQL
+````plsql
 --多个事件的触发的情况
 create or replace trigger tri_emp2_count
 after
@@ -345,7 +345,7 @@ begin
 	end if;
 end;
 ````
-````PLSQL
+````plsql
 --oracle中的一些系统属性
 --当emp2表中发生增删改操作时，记录操作者、操作类型、操作时间
 create or replace trigger tr_emp2_op
@@ -356,7 +356,7 @@ begin
 	insert into emp2_opr values(ora_login_user, sysdate, ora_dict_obj_type);
 end;
 ````
-````PLSQL
+````plsql
 --关于old和new关键字,同时记录事件前和事件后的不同数据
 --记录emp2表中的工资修改时间、前工资、修改后的工资
 create or replace trigger tr_emp2_mod
@@ -367,7 +367,7 @@ begin
 	insert into emp2_mod values(sysdate, :old.sal, :new.sal);
 end;
 ````
-````PLSQL
+````plsql
 --使用触发器拦截事件
 --对emp2表的DML操作只能限制在8点到18点之间
 create or replace trigger tr_emp2_limit
@@ -381,7 +381,7 @@ end;
 ````
 
 ## 12. 动态SQL
-````PLSQL
+````plsql
 --将sql语句作为一个字符串，传递进来，使用execute immediate执行它
 declare
 	v_sql varchar2(500);
@@ -391,7 +391,7 @@ begin
 	commit;
 end;
 ````
-````PLSQL
+````plsql
 --使用冒号占位符的情况
 declare
 	v_sql varchar2(500);
@@ -404,7 +404,7 @@ begin
 commit;
 end;
 ````
-````PLSQL
+````plsql
 --使用returning的情况
 --如果DML操作带有returning语句，那么执行动态也需要加上returning。
 declare
@@ -418,7 +418,7 @@ begin
 	commit;
 end;
 ````
-````PLSQL
+````plsql
 --同时包含using和returning的动态语句
 declare
 	v_sql varchar2(500);
@@ -435,7 +435,7 @@ begin
 	commit;
 end;
 ````
-````PLSQL
+````plsql
 --动态sql处理单行查询
 declare
 	v_sql varchar2(500);
@@ -448,7 +448,7 @@ begin
 	dbms_output.put_line(v_name||','||v_sal);
 end;
 ````
-````PLSQL
+````plsql
 --动态sql处理多行查询
 --需要使用游标变量
 declare
@@ -469,7 +469,7 @@ end;
 ````
 
 ## 13. 异常处理
-````PLSQL
+````plsql
 --预定义异常
 DECLARE
 	v_name VARCHAR2(2);
@@ -483,7 +483,7 @@ EXCEPTION
 		dbms_output.put_line('error');
 END;
 ````
-````PLSQL
+````plsql
 --非预定义异常
 --使用others捕捉所有异常，得到异常代码
 --使用异常代码定义一种异常
@@ -503,7 +503,7 @@ EXCEPTION
 		dbms_output.put_line(SQLCODE || ',' || SQLERRM);
 END;
 ````
-````PLSQL
+````plsql
 --用户自定义异常
 declare
 	v_add number := 1;
@@ -519,7 +519,7 @@ exception
 		dbms_output.put_line('加这么少，谁鸟你啊');
 end;
 ````
-````PLSQL
+````plsql
 --使用聚合函数预先判断异常情况
 --raise_application_error可以直接生成一个自定义异常
 declare
@@ -535,7 +535,7 @@ EXCEPTION
 		dbms_output.put_line(SQLCODE || ',' || SQLERRM);
 end;
 ````
-````PLSQL
+````plsql
 --语句块嵌套的情况
 --内部异常先被内部处理，如果内部没有处理，则传递到外部处理
 --外部异常只能由外部处理
