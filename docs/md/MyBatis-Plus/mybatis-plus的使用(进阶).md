@@ -1,5 +1,5 @@
 # mybatis-plus的使用（进阶）
-# 一、ActiveRecord:
+## 一、ActiveRecord:
 Active Record(活动记录)，是一种领域模型模式，特点是一个模型类对应关系型数据库中的一个表，而模型类的一个实例对应表中的一行记录。ActiveRecord 一直广受动态语言（ PHP 、 Ruby 等）的喜爱，而 Java 作为准静态语言，对于 ActiveRecord 往往只能感叹其优雅，所以 MP 也在 AR 道路上进行了一定的探索，仅仅需要让实体类继承 Model 类且实现主键指定方法，即可开启 AR 之旅。接下来看具体代码：
 
 **1、entity:**
@@ -116,7 +116,7 @@ public class TestAR {
 ```
 **注**：这个分页方法和BaseMapper提供的分页一样都是内存分页，并非物理分页，因为sql语句中没用limit，和BaseMapper的selectPage方法一样，配置了分页插件后就可以实现真正的物理分页。AR的分页方法与BaseMapper提供的分页方法不同的是，BaseMapper的selectPage方法返回值是查询到的记录的list集合，而AR的selectPage方法返回的是page对象，该page对象封装了查询到的信息，可以通过getRecords方法获取信息。
 
-# 二、插件的配置：
+## 二、插件的配置：
 MP提供了很多好用的插件，而且配置简单，使用方便。接下来一起看看MP的插件如何使用。
 
 **1、分页插件：**  
@@ -197,7 +197,7 @@ public void testSqlExplain(){
 运行该junit测试，可以看到报如下错误，说明该插件生效了。
 ![](11531502-e0d8379c8cb1b769.png)
 
-# 三、MP的逆向工程：
+## 三、MP的逆向工程：
 **MyBatis 的代码生成器**基于xml文件进行生成，可生成: 实体类、Mapper 接口、Mapper 映射文件。  
 **MP 的代码生成器**基于Java代码进行生成，可生成: 实体类(可以选择是否支持 AR)、Mapper 接口、Mapper 映射文件、 Service 层、Controller 层。  
 **1、添加依赖：**
@@ -279,7 +279,7 @@ public class test {
 ```
 **注**：以上便是示例代码，只要运行该junit测试，就会生成entity、mapper接口、mapper的xml文件、service、serviceImpl、controller代码。每一个设置代码中均有详细注释，此处不再赘述。
 
-# 四、自定义全局操作：
+## 四、自定义全局操作：
 
 ##### (一)、AutoSqlInjector ：
 BaseMapper提供了17个常用方法，但是有些需求这些方法还是不能很好的实现，那么怎么办呢？大家肯定会想到是在xml文件中写sql语句解决。这样确实可以，因为MP是只做增强不做改变，我们完全可以按照mybatis的原来的方式来解决。不过MP也提供了另一种解决办法，那就是自定义全局操作。所谓自定义全局操作，也就是我们可以在mapper中自定义一些方法，然后通过某些操作，让自定义的这个方法也能像BaseMapper的内置方法，供全局调用。接下来就看看如何实现(以deleteAll方法为例)。  
@@ -412,7 +412,7 @@ public interface UserDao extends BaseMapper<User> {
 ```
 **注**：运行该测试，执行删除操作的时候，真正执行的sql语句是`UPDATE tb_user SET logic_flag=-1 WHERE id=?`，就是把逻辑删除字段的值设置为-1；当逻辑删除字段的值是-1时再执行查询操作，sql是`SELECT ... FROM tb_user WHERE id=? AND logic_flag=1`，所以查询结果是null。  
   
-# 五、公共字段自动填充：
+## 五、公共字段自动填充：
 我们知道，当我们进行插入或者更新操作时，没有设置值的属性，那么在数据表中要么是为null，要么是保留原来的值。有的时候我们我们没有赋值但是却不想让其为空，比如name属性，我们插入时会默认赋上“林志玲”，更新时会默认赋值上“朱茵”，那么就可以用公共字段自动填充。  
 **1、使用@TableField注解标记填充字段**
 ```java

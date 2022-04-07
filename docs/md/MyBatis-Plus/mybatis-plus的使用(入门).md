@@ -1,8 +1,8 @@
 # mybatis-plus的使用（入门）
-# 一、mybatis-plus简介：
+## 一、mybatis-plus简介：
 Mybatis-Plus（简称MP）是一个 Mybatis 的增强工具，在 Mybatis 的基础上只做增强不做改变，为简化开发、提高效率而生。这是官方给的定义，关于mybatis-plus的更多介绍及特性，可以参考[mybatis-plus官网](https://baomidou.com/)。那么它是怎么增强的呢？其实就是它已经封装好了一些crud方法，我们不需要再写xml了，直接调用这些方法就行，就类似于JPA。
 
-# 二、spring整合mybatis-plus:
+## 二、spring整合mybatis-plus:
 正如官方所说，mybatis-plus在mybatis的基础上只做增强不做改变，因此其与spring的整合亦非常简单。只需把mybatis的依赖换成mybatis-plus的依赖，再把sqlSessionFactory换成mybatis-plus的即可。接下来看具体操作：  
 **1、pom.xml:**  
 核心依赖如下：
@@ -159,7 +159,7 @@ public class test {
 运行该junit，可输出获取到的连接，说明整合没问题：
 ![](11531502-2a0d958939bdcde8.png)
 
-# 三、mp的通用crud:
+## 三、mp的通用crud:
 **需求：**  
 存在一张 tb_employee 表，且已有对应的实体类 Employee，实现tb_employee 表的 CRUD 操作我们需要做什么呢？  
 **基于 Mybatis：**  
@@ -272,7 +272,7 @@ emplopyeeDao.deleteByMap(columnMap);
 ```
 **注**：该方法和selectBatchIds类似，把需要删除的记录的id装进idList，然后调用deleteBatchIds，传入idList即可。
 
-# 四、全局策略配置：
+## 四、全局策略配置：
 通过上面的小案例我们可以发现，实体类需要加@TableName注解指定数据库表名，通过@TableId注解指定id的增长策略。实体类少倒也无所谓，实体类一多的话也麻烦。所以可以在spring-dao.xml的文件中进行全局策略配置。
 ```xml
 <!-- 5、mybatisplus的全局策略配置 -->
@@ -298,7 +298,7 @@ emplopyeeDao.deleteByMap(columnMap);
 ```
 如此一来，实体类中的@TableName注解和@TableId注解就可以去掉了。  
 
-# 五、条件构造器(EntityWrapper)：
+## 五、条件构造器(EntityWrapper)：
 以上基本的 CRUD 操作，我们仅仅需要继承一个 BaseMapper 即可实现大部分单表 CRUD 操作。BaseMapper 提供了多达 17 个方法供使用, 可以极其方便的实现单一、批量、分页等操作，极大的减少开发负担。但是mybatis-plus的强大不限于此，请看如下需求该如何处理：  
 **需求：**  
 我们需要分页查询 tb_employee 表中，年龄在 18~50 之间性别为男且姓名为 xx 的所有用户，这时候我们该如何实现上述需求呢？  
