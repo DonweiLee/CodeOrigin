@@ -3,6 +3,7 @@
 >环境说明：centOS7，JDK8
 
 **1.下载**
+
 ````Shell
 1. 切换目录
  cd /opt
@@ -13,6 +14,7 @@
 ````
 
 **2.创建用户**
+
 由于ElasticSearch可以接收用户输入的脚本并且执行，为了系统安全考虑，需要创建一个单独的用户用来运行ElasticSearch
 
 ````Shell
@@ -24,6 +26,7 @@
 ````
 
 **3.启动**
+
 切换用户并启动 elasticsearch
 
 ````Shell
@@ -57,7 +60,6 @@
 }
 ````
 
-
 **5.调整jvm内存大小**
 
 ````Shell
@@ -72,6 +74,7 @@ ES_JAVA_OPTS="-Xms512m -Xmx512m"
 ````
 
 **6.开启远程访问**
+
 elasticsearch 本身为安全考虑，默认不允许外部访问
 切换到 config 目录下，修改 `elasticsearch.yml` 文件
 
@@ -135,11 +138,12 @@ vm.max_map_count = 655360
 
 注销 elsearch 用户，重新登录并启动 elasticsearch
 此时在浏览器访问http://1.15.39.162:9200/
-![](image/sp220409_163725.png)
 
+![](image/sp220409_163725.png)
 
 ## 二、可视化Kibana
 **1.下载**
+
 下载 kibana，注意：kibana版本与elasticsearch版本号要一致
 
 ````Shell
@@ -185,10 +189,12 @@ cd /opt/kibana-7.9.3/bin/
 
 ## 三、分词器
 **1.下载**
+
 下载地址：https://github.com/medcl/elasticsearch-analysis-ik/releases
 注意：版本与elasticsearch版本号要一致
 
 **2.解压**
+
 解压，将解压后的elasticsearch文件夹拷贝到elasticsearch-7.9.3\\plugins下，并重命名文件夹为analysis-ik （其他名字也可以，目的是不要重名）
 
 **3.重启elasticSearch**
@@ -376,11 +382,562 @@ curl -H "Content-Type: application/json" -X DELETE "http://localhost:9200/twitte
 ![](image/sp220409_174927.png)
 
 ## 五、如何管理数据
+### 5.1 添加数据
+- 这里演示PUT方式为twitter索引添加数据，并且指定id，应当注意此处的默认类型为<font color=red>_doc</font>，还有一种就是采用POST方式添加数据，并且自动生成主键，本文就不再演示，请自行查阅相关材料。 
+
+````Shell
+curl -H "Content-Type: application/json" -X PUT "http://localhost:9200/twitter/_doc/1?pretty=true" -d'
+{
+    "productid" : 1,
+    "name" : "测试添加索引产品名称",
+    "short_name" : "测试添加索引产品短标题",
+    "desc" : "测试添加索引产品描述"
+}
+'
+````
+
+执行返回结果如图，则添加数据成功。
+
+![](image/sp220409_181150.png)
+
+- 指定id为1，还可以加上参数op_type=create，这样在创建重复id时会报错导致创建失败，否则会更新该id的属性值。
+
+````Shell
+curl -H "Content-Type: application/json" -X PUT "http://localhost:9200/twitter/_doc/1?op_type=create&pretty=true" -d'
+{
+    "productid" : 1,
+    "name" : "测试添加索引产品名称",
+    "short_name" : "测试添加索引产品短标题",
+    "desc" : "测试添加索引产品描述"
+}
+'
+````
+
+![](image/sp220409_181349.png)
+
+### 5.2 基础查询
+#### 5.2.1 查询所有
+
+````Shell
+curl -H "Content-Type: application/json" -X GET "http://localhost:9200/twitter/_search?pretty=true"
+````
+
+![](image/sp220409_181540.png)
+
+#### 5.2 条件查询
+
+条件查询会涉及到精确词查询、匹配查询、多条件查询、聚合查询四种，分别为"term"、"match"、"multi_match"、"multi_match"
+
+- 按找数据的名称作为条件查询匹配
+
+````Shell
+curl -H "Content-Type: application/json" -X GET "http://localhost:9200/twitter/_search?pretty=true" -d'
+{
+    "query" : {
+        "match" : { 
+            "name" : "产品" 
+        }
+    }
+}
+'
+````
+
+![](image/sp220409_181738.png)
+
+- 按找数据的标识作为条件查询匹配
+
+````Shell
+curl -H "Content-Type: application/json" -X GET "http://localhost:9200/twitter/_search?pretty=true" -d'
+{
+    "query" : {
+        "match" : { 
+            "productid" : 100
+        }
+    }
+}
+'
+````
+
+![](image/sp220409_182144.png)
+
+- 多条件匹配
+
+选择匹配desc、short_name列作为多条件
+
+````Shell
+curl -H "Content-Type: application/json" -X GET "http://localhost:9200/twitter/_search?pretty=true" -d'
+{
+    "query" : {
+        "multi_match" : { 
+            "query":"产品",
+            "fields" : ["desc","short_name"]
+        }
+    }
+}
+'
+````
+
+#### 5.3 高级条件查询
+
+##### 5.3.1 权重boost查询
+
+指定一个boost值来控制每个查询子句的相对权重，该值默认为1。一个大于1的boost会增加该查询子句的相对权重。  
+
+索引映射定义的时候指定boost在elasticsearch5之后已经弃用。建议在查询的时候使用。
+
+````Shell
+curl -H "Content-Type: application/json" -X GET "http://localhost:9200/twitter/_search?pretty=true" -d'
+{
+    "query": {
+        "match" : {
+            "title": {
+                "query": "quick brown fox",
+                "boost": 2
+            }
+        }
+    }
+}
+'
+````
+
+##### 5.3.2 过滤coerce查询
+
+数据不总是我们想要的，由于在转换JSON body为真正JSON 的时候,整型数字5有可能会被写成字符串"5"或者浮点数5.0。coerce属性可以用来清除脏数据。  
+一般在以下场景中：
+
+- 字符串会被强制转换为整数
+- 浮点数被强制转换为整数
+
+**1.创建索引**
+
+````Shell
+curl -H "Content-Type: application/json" -X PUT "http://localhost:9200/coerce_demo?pretty=true"  -d'
+{
+    "settings" : {
+        "index" : {
+            "number_of_shards" : 3, 
+            "number_of_replicas" : 2 
+        }
+    },  
+    "mappings" : {
+            "properties" : {
+                "col_1":{
+                    "type" : "integer"
+                },  
+                "col_2":{
+                    "type":"integer",
+                    "coerce": false
+                }
+            }
+    }
+}
+'
+````
+
+**2.创建第一个数据**
+````Shell
+curl -H "Content-Type: application/json" -X PUT "http://localhost:9200/coerce_demo/_doc/1?pretty=true" -d'
+{
+    "col_1" : "20"
+}
+'
+````
+
+结果为成功，说明col_1列数据没问题。
+
+**3.创建第二个数据**
+
+````Shell
+curl -H "Content-Type: application/json" -X PUT "http://localhost:9200/coerce_demo/_doc/1?pretty=true" -d'
+{
+    "col_2" : "20"
+}
+'
+````
+
+![](image/sp220409_183101.png)
+
+由于不能被格式化，数据新增失败。
+
+##### 5.3.3 copy_to
+
+copy_to允许你创造自定义超级字段_all. 也就是说，多字段的取值被复制到一个字段并且取值所有字段的取值组合, 并且可以当成一个单独的字段查询.  
+如，first_name和last_name可以合并为full_name字段。
+
+**1.定义索引**
+
+````Shell
+curl -H "Content-Type: application/json" -X PUT "http://localhost:9200/idx_copy_to?pretty=true"  -d'
+{
+    "settings" : {
+        "index" : {
+            "number_of_shards" : 3, 
+            "number_of_replicas" : 2 
+        }
+    },  
+    "mappings" : {
+            "properties" : {
+                "first_name":{
+                    "type" : "text",
+                    "copy_to": "full_name"
+                },  
+                "last_name":{
+                    "type":"text",
+                    "copy_to": "full_name"
+                },
+                "full_name":{
+                    "type": "text"
+                }
+            }
+    }
+}
+'
+````
+
+**2.新增数据**
+
+````Shell
+curl -H "Content-Type: application/json" -X PUT "http://localhost:9200/idx_copy_to/_doc/1?pretty=true" -d'
+{
+    "first_name" : "jack",
+    "last_name" : "Rose"
+}
+'
+````
+
+**3.查询数据**
+
+````Shell
+curl -H "Content-Type: application/json" -X GET "http://localhost:9200/idx_copy_to/_search?pretty=true" -d'
+{
+    "query" : {
+        "match": {
+            "full_name": { 
+                "query": "jack Rose",
+                "operator": "and"
+            }
+        }
+    }
+}
+'
+````
+
+从下图中得知first_name和 last_name字段取值都被复制到 full_name 字段。
+
+![](image/sp220409_184912.png)
+
+##### 5.3.4 doc_values
+
+是为了加快排序、聚合操作，在建立倒排索引的时候，额外增加一个列式存储映射，是一个空间换时间的做法。默认是开启的，对于确定不需要聚合或者排序的字段可以关闭。
+
+````Shell
+curl -H "Content-Type: application/json" -X PUT "http://localhost:9200/idx_doc_val?pretty=true"  -d'
+{
+    "settings" : {
+        "index" : {
+            "number_of_shards" : 3, 
+            "number_of_replicas" : 2 
+        }
+    },  
+    "mappings" : {
+            "properties" : {
+                "first_name":{
+                    "type" : "text"
+                },  
+                "last_name":{
+                    "type":"text",
+                    "doc_values": false
+                }
+            }
+    }
+}
+'
+````
+
+##### 5.3.5 dynamic
+
+默认情况下，字段可以自动添加到文档或者文档的内部对象，elasticsearch也会自动索引映射字段。
+
+````Shell
+curl -H "Content-Type: application/json" -X PUT "http://localhost:9200/idx_dynamic?pretty=true"  -d'
+{
+    "settings" : {
+        "index" : {
+            "number_of_shards" : 3, 
+            "number_of_replicas" : 2 
+        }
+    },  
+    "mappings" : {
+            "properties" : {
+                "first_name":{
+                    "type" : "text"
+                },  
+                "last_name":{
+                    "type":"text",
+                    "doc_values": false
+                }
+            }
+    }
+}
+'
+````
+
 ## 六、集成Spring-boot
+
+### 6.1 SpringBoot集成
+
+#### 6.1.1 POM配置
+
+我这边选择 **elasticsearch-rest-high-level-client** 方式来集成
+
+```xml
+<!-- elasticsearch start -->  
+<dependency>  
+ <groupId>org.elasticsearch.client</groupId>  
+ <artifactId>elasticsearch-rest-client</artifactId>  
+</dependency>  
+<dependency>  
+ <groupId>org.elasticsearch.client</groupId>  
+ <artifactId>elasticsearch-rest-high-level-client</artifactId>  
+</dependency>  
+<!-- elasticsearch end -->
+```
+
+#### 6.1.2 yml配置
+```yml
+# ElasticSearch配置  
+es:  
+  host: 1.15.39.162  
+  port: 9200
+```
+
+这里定义 `es` 节点下即 `elasticsearch` 的地址端口信息，修改为自己的即可。
+
+#### 6.1.3 核心操作类
+
+为了规范索引管理，这里将所有的操作都封装成一个基类，实现对索引的增删改查。同时还集成了对数据的单个以及批量的插入以及删除。避免针对每个索引都自己写一套实现，杜绝代码的冗余，同时这样的集成对代码的结构本身也是低侵入性。
+
+```java
+import com.alibaba.fastjson.JSON;
+import lombok.extern.slf4j.Slf4j;
+import org.elasticsearch.action.admin.indices.delete.DeleteIndexRequest;
+import org.elasticsearch.action.bulk.BulkRequest;
+import org.elasticsearch.action.delete.DeleteRequest;
+import org.elasticsearch.action.index.IndexRequest;
+import org.elasticsearch.action.search.SearchRequest;
+import org.elasticsearch.action.search.SearchResponse;
+import org.elasticsearch.action.support.IndicesOptions;
+import org.elasticsearch.client.RequestOptions;
+import org.elasticsearch.client.RestHighLevelClient;
+import org.elasticsearch.client.indices.CreateIndexRequest;
+import org.elasticsearch.client.indices.CreateIndexResponse;
+import org.elasticsearch.client.indices.GetIndexRequest;
+import org.elasticsearch.common.settings.Settings;
+import org.elasticsearch.common.xcontent.XContentType;
+import org.elasticsearch.index.query.QueryBuilder;
+import org.elasticsearch.index.reindex.DeleteByQueryRequest;
+import org.elasticsearch.search.SearchHit;
+import org.elasticsearch.search.builder.SearchSourceBuilder;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+import sun.rmi.runtime.Log;
+import xyz.wongs.weathertop.base.entiy.ElasticEntity;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+@Slf4j
+@Component
+public class BaseElasticDao {
+
+    @Autowired
+    RestHighLevelClient restHighLevelClient;
+    
+    /**
+	 * 创建索引
+	 *
+     * @param idxName   索引名称
+     * @param idxSQL    索引描述
+     * @return void
+     * @throws
+     * @since
+     */
+    public void createIndex(String idxName,String idxSQL){
+        try {
+        
+            if (!this.indexExist(idxName)) {
+                log.error(" idxName={} 已经存在,idxSql={}",idxName,idxSQL);
+                return;
+            }
+            CreateIndexRequest request = new CreateIndexRequest(idxName);
+            buildSetting(request);
+            request.mapping(idxSQL, XContentType.JSON);
+            //request.settings() 手工指定Setting
+            CreateIndexResponse res = restHighLevelClient.indices().create(request, RequestOptions.DEFAULT);
+            if (!res.isAcknowledged()) {
+                throw new RuntimeException("初始化失败");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            System.exit(0);
+        }
+    }
+    
+    /** 
+     * 断某个index是否存在
+     * 
+     * @param idxName index名
+     * @return boolean
+     * @throws
+     */
+    public boolean indexExist(String idxName) throws Exception {
+        GetIndexRequest request = new GetIndexRequest(idxName);
+        request.local(false);
+        request.humanReadable(true);
+        request.includeDefaults(false);
+        request.indicesOptions(IndicesOptions.lenientExpandOpen());
+        return restHighLevelClient.indices().exists(request, RequestOptions.DEFAULT);
+    }
+    
+    /** 
+     * 设置分片
+     * 
+     * @param request
+     * @return void
+     * @throws
+     */
+    public void buildSetting(CreateIndexRequest request){
+        request.settings(Settings.builder().put("index.number_of_shards",3)
+                .put("index.number_of_replicas",2));
+    }
+    
+    /**
+     * 
+     * @param idxName index
+     * @param entity    对象
+     * @return void
+     * @throws
+     */
+    public void insertOrUpdateOne(String idxName, ElasticEntity entity) {
+        IndexRequest request = new IndexRequest(idxName);
+        request.id(entity.getId());
+        request.source(JSON.toJSONString(entity.getData()), XContentType.JSON);
+        try {
+            restHighLevelClient.index(request, RequestOptions.DEFAULT);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+    
+    /** 
+     * 批量插入数据
+     * @param idxName index
+     * @param list 带插入列表
+     * @return void
+     * @throws
+     */
+    public void insertBatch(String idxName, List<ElasticEntity> list) {
+        BulkRequest request = new BulkRequest();
+        list.forEach(item -> request.add(new IndexRequest(idxName).id(item.getId())
+                .source(JSON.toJSONString(item.getData()), XContentType.JSON)));
+        try {
+            restHighLevelClient.bulk(request, RequestOptions.DEFAULT);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+    
+    /** 
+     * 批量删除
+     * 
+     * @param idxName index
+     * @param idList    待删除列表
+     * @return void
+     * @throws
+     */
+    public <T> void deleteBatch(String idxName, Collection<T> idList) {
+        BulkRequest request = new BulkRequest();
+        idList.forEach(item -> request.add(new DeleteRequest(idxName, item.toString())));
+        try {
+            restHighLevelClient.bulk(request, RequestOptions.DEFAULT);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+    
+    /**
+     * 查询
+     * 
+     * @param idxName index
+     * @param builder   查询参数
+     * @param c 结果类对象
+     * @return java.util.List<T>
+     * @throws
+     */
+    public <T> List<T> search(String idxName, SearchSourceBuilder builder, Class<T> c) {
+        SearchRequest request = new SearchRequest(idxName);
+        request.source(builder);
+        try {
+            SearchResponse response = restHighLevelClient.search(request, RequestOptions.DEFAULT);
+            SearchHit[] hits = response.getHits().getHits();
+            List<T> res = new ArrayList<>(hits.length);
+            for (SearchHit hit : hits) {
+                res.add(JSON.parseObject(hit.getSourceAsString(), c));
+            }
+            return res;
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+    
+    /** 
+     * 删除index
+     * @param idxName
+     * @return void
+     * @throws
+     */
+    public void deleteIndex(String idxName) {
+        try {
+            if (!this.indexExist(idxName)) {
+                log.error(" idxName={} 已经存在",idxName);
+                return;
+            }
+            restHighLevelClient.indices().delete(new DeleteIndexRequest(idxName), RequestOptions.DEFAULT);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+    
+    /**
+     * 
+     * @param idxName
+     * @param builder
+     * @return void
+     * @throws
+     */
+    public void deleteByQuery(String idxName, QueryBuilder builder) {
+        DeleteByQueryRequest request = new DeleteByQueryRequest(idxName);
+        request.setQuery(builder);
+        //设置批量操作数量,最大为10000
+        request.setBatchSize(10000);
+        request.setConflicts("proceed");
+        try {
+            restHighLevelClient.deleteByQuery(request, RequestOptions.DEFAULT);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+}
+```
+
+### 6.2 实战
+
+
 ## 七、集群
+
 **1.准备三台ElasticSearch**
 
 **2.修改每台服务器的配置**
+
 Node节点1配置：
 
 ````Shell
@@ -450,4 +1007,5 @@ discovery.zen.ping.unicast.hosts: ["127.0.0.1:9301","127.0.0.1:9302","127.0.0.1:
 **3.启动各个节点服务器**
 
 **4.集群测试**
+
 只要连接集群中的任意节点，其操作方式与单机版本基本相同，改变的仅仅是存储的结构。
