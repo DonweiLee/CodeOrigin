@@ -8,9 +8,9 @@
 		- [mybatis-plus的使用（进阶）](/md/MyBatis-Plus/mybatis-plus的使用(进阶).md)
 	- Dubbo
 	- Mysql
-		- 数据库引擎
-		- 事务隔离级别
-		- 索引原理
+		- [数据库引擎](/md/MySQL/MySQL数据库存储引擎.md)
+		- [事务隔离级别](/md/MySQL/MySQL事务隔离级别.md)
+		- [索引原理](/md/MySQL/索引原理.md)
 	- Oracle
 		- [合并语句](/md/Oracle/合并语句.md)
 		- [PLSQL](/md/Oracle/PLSQL.md)
@@ -26,7 +26,6 @@
 		- JAVA垃圾回收以及JVM参数调优
 	- 并发编程
 		- [Java线程池](/md/并发编程/Java线程池.md)
-		- 什么是锁
 		- [锁升级机制](/md/并发编程/锁升级机制.md)
 	- 分布式
 		- [分布式锁](/md/分布式/分布式锁.md)
