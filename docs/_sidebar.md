@@ -22,8 +22,8 @@
 	- Maven
 	- [🏭设计模式](/md/设计模式/单例模式.md)
 	- JVM虚拟机
-		- JVM运行机制
-		- JAVA垃圾回收以及JVM参数调优
+		- [JVM运行机制](/md/JVM虚拟机/JVM运行机制.md)
+		- [JAVA垃圾回收以及JVM参数调优](/md/JVM虚拟机/JAVA垃圾回收以及JVM参数调优.md)
 	- 并发编程
 		- [Java线程池](/md/并发编程/Java线程池.md)
 		- [锁升级机制](/md/并发编程/锁升级机制.md)
