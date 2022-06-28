@@ -26,6 +26,7 @@
 		- [JAVA垃圾回收以及JVM参数调优](/md/JVM虚拟机/JAVA垃圾回收以及JVM参数调优.md)
 	- 并发编程
 		- [Java线程池](/md/并发编程/Java线程池.md)
+		- [@Async注解的使用](/md/并发编程/SpringBoot配置ThreadPoolTaskExecutor线程池.md)
 		- [锁升级机制](/md/并发编程/锁升级机制.md)
 	- 分布式
 		- [分布式锁](/md/分布式/分布式锁.md)
