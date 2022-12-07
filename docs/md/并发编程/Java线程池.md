@@ -87,7 +87,7 @@ public static ExecutorService newFixedThreadPool(int nThreads) {
     return new ThreadPoolExecutor(nThreads, nThreads, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue<Runnable>());
 }
 ```
-newFixedThreadPool指定常驻线程数，线程池中的线程数是固定的，但是由于使用了阻塞n`ew LinkedBlockingQueue<Runnable>()`，默认最大值长度为Integer.MAX_VALUE（即2 147 483 647），现实业务场景中几乎不会用到这么大的容量，因此如果LinkedBlockingQueue没有设置大小，可以将其视为无界队列。newFixedThreadPool使用无界队列，没有拒绝策略，如果线程等待太多会导致LinkedBlockingQueue队列长度十分长，会导致JVM的OMM。
+newFixedThreadPool指定常驻线程数，线程池中的线程数是固定的，但是由于使用了阻塞`new LinkedBlockingQueue<Runnable>()`，默认最大值长度为Integer.MAX_VALUE（即2 147 483 647），现实业务场景中几乎不会用到这么大的容量，因此如果LinkedBlockingQueue没有设置大小，可以将其视为无界队列。newFixedThreadPool使用无界队列，没有拒绝策略，如果线程等待太多会导致LinkedBlockingQueue队列长度十分长，会导致JVM的OMM。
 
 ### 1.2 newSingleThreadExecutor线程池
 ```java
@@ -95,7 +95,7 @@ public static ExecutorService newSingleThreadExecutor() {
     return new FinalizableDelegatedExecutorService(new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue<Runnable>()));
 }
 ```
-newSingleThreadExecutor指定常驻线程数为1，线程池中的线程数是固定的1，，但是由于使用了`new LinkedBlockingQueue<Runnable>()`，默认最大值长度为Integer.MAX_VALUE（即2 147 483 647），现实业务场景中几乎不会用到这么大的容量，因此如果LinkedBlockingQueue没有设置大小，可以将其视为无界队列。newSingleThreadExecutor使用无界队列，没有拒绝策略，如果线程等待太多会导致LinkedBlockingQueue队列长度十分长，会导致JVM的OMM。
+newSingleThreadExecutor指定常驻线程数为1，线程池中的线程数是固定的1，但是由于使用了`new LinkedBlockingQueue<Runnable>()`，默认最大值长度为Integer.MAX_VALUE（即2 147 483 647），现实业务场景中几乎不会用到这么大的容量，因此如果LinkedBlockingQueue没有设置大小，可以将其视为无界队列。newSingleThreadExecutor使用无界队列，没有拒绝策略，如果线程等待太多会导致LinkedBlockingQueue队列长度十分长，会导致JVM的OMM。
 
 ### 1.3 newCachedThreadPool线程池
 ```java
@@ -135,6 +135,7 @@ public static ExecutorService newWorkStealingPool() {
     return new ForkJoinPool(Runtime.getRuntime().availableProcessors(), ForkJoinPool.defaultForkJoinWorkerThreadFactory, null, true);
 }
 ```
+**ForkJoinPool**线程池最大的特点就是分叉(fork)合并(join)，将一个大任务拆分成多个小任务，并行执行，再结合工作窃取模式(`worksteal`)提高整体的执行效率，充分利用CPU资源。大概的意思就是将任务按照工作线程均分。然后先工作完的线程去帮助没处理完的线程工作。以实现最快完成工作。所以它适合处理很耗时的线程。
 
 ## 2. 正确使用Java线程池
 下面是最常见的线程池的使用和声明方式：
@@ -160,8 +161,8 @@ public class TheadTest {
 上面的声明方式存在下面几个问题：
 1. fixedThreadPool为对象变量，每个对象都会产生新的线程池，这就意味着虽然声明的是fixedThreadPool，但实际上线程的数量是不可控的，因为可能同时产生多个对象，每个对象分别有一个线程池，所以就有可能出现多个线程池，虽然每个线程自身占用的内存有限，但是每个线程执行过程中产生的对象所占用的内存却是不可控的，可能多达几十甚至上百兆。此时则会消耗大量内存，报内存溢出错误
 2. 另外，建立线程池的目的之一就是因为线程的重建和销毁会消耗时间和空间，线程池可以实现线程的重复利用，节约线程的销毁和重建成本，但是上面的最后两行代码，会在任务执行完后就关闭线程池，并销毁线程，并没能充分利用线程池的优势。
-3. 使用executors创建线程池有四个，single、fixed、catched、secheduled，这四种线程池都存在可能导致OOM问题，single和fixed虽然限制了线程个数，但是允许线程等待的队列最大个数却是Integer.MAX_VALUE，可能会堆积大量的请求，导致OOM；catched和secheduled方式，直接线程个数就是Integer.MAX_VALUE，可能会创建大量的线程，从而导致 OOM。
-4. 上面run方法里面的内容每有进行try catch捕获异常，那么如果run方法中出现了异常，就会直接导致线程终止，每次都需要重建线程，等于线程池没有发挥作用，高并发下，可能会导致CPU和内存占用飙升，甚至jvm挂掉。解决方案就是run方法内部try catch
+3. 使用executors创建线程池有四个，single、fixed、cached、secheduled，这四种线程池都存在可能导致OOM问题，single和fixed虽然限制了线程个数，但是允许线程等待的队列最大个数却是Integer.MAX_VALUE，可能会堆积大量的请求，导致OOM；cached和secheduled方式，直接线程个数就是Integer.MAX_VALUE，可能会创建大量的线程，从而导致 OOM。
+4. 上面run方法里面的内容没有进行try catch捕获异常，那么如果run方法中出现了异常，就会直接导致线程终止，每次都需要重建线程，等于线程池没有发挥作用，高并发下，可能会导致CPU和内存占用飙升，甚至jvm挂掉。解决方案就是run方法内部try catch
 
 `如果确定你的并发量有限，并且每个线程占用的内存大小有限，你可以使用Executors来建立线程池，所以使用Executors建立线程池的正确使用方式，针对问题1和2`，应该将线程池声明为静态变量，如下：
 ````java
@@ -227,7 +228,7 @@ public ThreadPoolExecutor(int corePoolSize,int maximumPoolSize,long keepAliveTim
 
 ### 3.3 线程池的拒绝策略
 **RejectedExecutionHandler**：无法处理线程的handler
-RejectedExecutionHandler接口提供了对于拒绝任务的处理的自定方法的机会。在ThreadPoolExecutor中已经默认包含了4中策略：
+RejectedExecutionHandler接口提供了对于拒绝任务的处理的自定方法的机会。在ThreadPoolExecutor中已经默认包含了4种策略：
 
 **CallerRunsPolicy（直接运行run方法）**
 线程调用运行该任务的 execute 本身。此策略提供简单的反馈控制机制，能够减缓新任务的提交速度。
