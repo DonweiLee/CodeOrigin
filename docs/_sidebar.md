@@ -30,7 +30,7 @@
 		- [@Async注解的使用](/md/并发编程/SpringBoot配置ThreadPoolTaskExecutor线程池.md)
 		- [锁升级机制](/md/并发编程/锁升级机制.md)
 	- 分布式
-		- [分布式锁](/md/分布式/分布式锁.md)
+		- [Redis分布式锁](/md/分布式/Redis分布式锁.md)
 		- [分布式事务](/md/分布式/分布式事务.md)
 	- MQ-消息队列
 		- RabbitMQ
