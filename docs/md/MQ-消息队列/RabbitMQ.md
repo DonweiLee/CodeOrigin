@@ -4,17 +4,14 @@
 2. 应用解耦
 3. 流量削峰
 ## 二、为什么选择RabbitMQ？
-
-想要知道为什么选择RabbitMQ,就需要先了解一些关于消息队列的专业知识:
-
- (一) 消息服务规范
-  1、**JMS(java message service) java消息服务**: 基于jvm消息代理的规范,如ActiveMQ,HornetMQ就是JMS实现。
-  2、**AMQP(Advanced Message Queuing Protocol)高级消息队列协议**: 是一个消息代理的规范,兼容JMS,RabbtisMQ是AMQP的实现。
-  
-(二) 两者的区别:
-  1、AMQP是跨语言，跨平台,JMS不是，只能用于Java平台
-  2、JMS只提供了两种消息模型即: 点对点,发布订阅,AMQP提供了五种消息模型
-  3、JMS支持多种消息类型,AMQP支持字节数组类型
+想要知道为什么选择RabbitMQ,就需要先了解一些关于消息队列的专业知识：
+一）消息服务规范
+	 1、**JMS(java message service) java消息服务**: 基于jvm消息代理的规范,如ActiveMQ,HornetMQ就是JMS实现。
+	 2、**AMQP(Advanced Message Queuing Protocol)高级消息队列协议**: 是一个消息代理的规范,兼容JMS,RabbtisMQ是AMQP的实现。 
+二）两者的区别
+	 1、AMQP是跨语言，跨平台,JMS不是，只能用于Java平台
+	 2、JMS只提供了两种消息模型即: 点对点,发布订阅,AMQP提供了五种消息模型
+	 3、JMS支持多种消息类型,AMQP支持字节数组类型
 
  >总结: 考虑到现在流行的微服务开发,不同微服务可能使用的是不同的语言开发,综合考虑选择RabbitMQ消息队列,因为它是AMQP规范的一个实现,可以达到跨平台、跨语言。
 ## 三、六种消息模型
