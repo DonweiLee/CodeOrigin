@@ -6,9 +6,11 @@
 ## 二、为什么选择RabbitMQ？
 
 想要知道为什么选择RabbitMQ,就需要先了解一些关于消息队列的专业知识:
+
  (一) 消息服务规范
   1、**JMS(java message service) java消息服务**: 基于jvm消息代理的规范,如ActiveMQ,HornetMQ就是JMS实现。
   2、**AMQP(Advanced Message Queuing Protocol)高级消息队列协议**: 是一个消息代理的规范,兼容JMS,RabbtisMQ是AMQP的实现。
+  
 (二) 两者的区别:
   1、AMQP是跨语言，跨平台,JMS不是，只能用于Java平台
   2、JMS只提供了两种消息模型即: 点对点,发布订阅,AMQP提供了五种消息模型
@@ -26,7 +28,7 @@
 -   C：消费者：消息的接受者，会一直等待消息到来。
 -   queue：消息队列，图中红色部分。可以缓存消息；生产者向其中投递消息，消费者从其中取出消息。
 
-**`消息确认机制（ACK）`**
+**消息确认机制（ACK）**
 
 RabbitMQ怎么知道消息被接收了呢？
 
@@ -76,6 +78,7 @@ Routingkey一般都是有一个或者多个单词组成，多个单词之间以�
 通配符规则：
 
 \#：匹配一个或多个词
+
 *：匹配不多不少恰好1个词
 
 **⑥RPC**
@@ -95,6 +98,7 @@ Correlation id 关联标识，客户端可能会发送多个请求给服务器�
 -   服务器等待请求发送到这个队列中来。当请求出现的时候，它执行他的工作并且将带有执行结果的消息发送给 reply_to 字段指定的队列。
 -   客户端等待回调队列里的数据。当有消息出现的时候，它会检查 correlation_id 属性。如果此属性的值与请求匹配，将它返回给应用
 ## 四、问题
+
 **如何避免消息堆积？**
 
 1）采用workqueue，多个消费者监听同一队列。
@@ -252,7 +256,7 @@ web管理界面： 可以看到已经创建了交换机以及queue_email、queu
  **消费者(mq-rabbitmq-consumer)**
  编写一个监听器组件，通过注解配置消费者队列，以及队列与交换机之间绑定关系。（也可以像生产者那样通过配置类配置）
 
-在SpringAmqp中，对消息的消费者进行了封装和抽象。一个JavaBean的方法，只要添加@RabbitListener注解，就可以成为了一个消费者。
+在SpringAmqp中，对消息的消费者进行了封装和抽象。一个JavaBean的方法，只要添加`@RabbitListener`注解，就可以成为了一个消费者。
 
 ```Java
 public class ReceiveHandler {  
