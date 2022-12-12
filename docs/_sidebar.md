@@ -33,7 +33,7 @@
 		- [Redis分布式锁](/md/分布式/Redis分布式锁.md)
 		- [分布式事务](/md/分布式/分布式事务.md)
 	- MQ-消息队列
-		- RabbitMQ
+		- [RabbitMQ](/md/MQ-消息队列/RabbitMQ.md)
 		- RockeMQ
 	- Zookeeper
 	- [🔍ElasticSearch](/md/ElasticSearch/ElasticSearch.md)
