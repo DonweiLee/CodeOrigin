@@ -36,7 +36,7 @@ seata中实现XA模式非常简单，同AT模式一样也是无代码入侵的�
 
 唯一要调整的是将数据源代理修改为XA模式：
 
-````Java
+````java
 @Bean("dataSource")
 public DataSource dataSource(DruidDataSource druidDataSource) {
         // DataSourceProxy for AT mode
