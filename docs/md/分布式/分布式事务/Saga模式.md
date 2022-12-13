@@ -125,13 +125,13 @@ SAGA模式也提供了一种最终实现隔离性的思路，seata官方文档�
 
 这样说明其实是很抽象的，我们举个例子来说明，比如下订单后，商品要扣减库存，正向事务是库存-10，
 
-```SQL
+```sql
 update product set inventory=inventory-10 where id=1;
 ```
 
 那么将其补偿事务设计为库存+10。
 
-```SQL
+```sql
 update product set inventory=inventory+10 where id=1;
 ```
 

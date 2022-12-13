@@ -26,14 +26,14 @@ rollback、commit、prepare，站在开发者层面是感知不到的，数据�
 而try、confirm、cancel，站在开发者层面是能感知到的，这三个方法的业务逻辑，即对资源的操作，开发者是要自己去实现的！  
 好，下面套入我们的场景，怎么做呢。比如，你的订单服务中本来只有一个接口
 
-```Java
+```java
 //修改代码状态 
 orderClient.updateStatus()；
 ```
 
 都要拆为三个接口，即
 
-```Java
+```java
 orderClient.tryUpateStatus()；
 orderClient.confirmUpateStatus()；
 orderClient.cancelUpateStatus()；
@@ -61,7 +61,7 @@ orderClient.cancelUpateStatus()；
 接下来从代码程序来说明，为了便于演示，将入参略去。  
 本来，你支付服务的代码是长下面这样的
 
-```Java
+```java
 public class PayService {
 	private OrderClient orderClient;
 	private AccountClient accountClient;
@@ -79,7 +79,7 @@ public class PayService {
 
 那么，用上TCC模型后，代码变成下面这样
 
-```Java
+```java
 public class PayService {
 	private OrderClient orderClient;
 	private AccountClient accountClient;
@@ -105,7 +105,7 @@ public class PayService {
 **(1)cancel或者confirm出现异常了，你怎么处理？**  
 例如在cancel阶段执行如下三行代码
 
-```Java
+```java
 orderClient.cancelUpdateStatus();
 accountClient.cancelDecrease();
 repositoryClient.cancelDecrease();
@@ -115,7 +115,7 @@ repositoryClient.cancelDecrease();
 **(2)大量逻辑重复**  
 你看啊，我们的执行架构其实是这样的
 
-```Java
+```java
 try{
     xxclient.try();
 }catch(Throwable t){

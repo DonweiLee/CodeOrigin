@@ -50,19 +50,19 @@ TC：Transaction Coordinate 事务协调器
 
 我们假设下如果业务1的本地事务1的操作是
 
-```SQL
+```sql
 update product price = 20 where price=30 and name=1;
 ```
 
 那么事务1的undo_log就是
 
-```SQL
+```sql
 update product price=30 where price=20 and name=1;
 ```
 
 而业务2的操作是
 
-```SQL
+```sql
 update product price=25 where name=1;
 ```
 

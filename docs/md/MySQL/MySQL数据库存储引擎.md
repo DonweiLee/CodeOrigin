@@ -221,7 +221,7 @@ default_storage_engine=CSV
 
 例如：
 
-```SQL
+```sql
 CREATE TABLE `user` (
   `id`     int(100) unsigned NOT NULL AUTO_INCREMENT,
   `name`   varchar(32) NOT NULL DEFAULT '' COMMENT '姓名',

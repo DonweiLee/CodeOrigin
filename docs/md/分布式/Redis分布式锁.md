@@ -12,7 +12,7 @@
 
 先说加锁，根据redis官网文档的描述，使用下面的命令加锁
 
-```SQL
+```sql
 SET resource_name my_random_value NX PX 30000
 ```
 
@@ -111,7 +111,7 @@ github Redisson [https://github.com/redisson/redisson](https://github.com/redis
 集群模式除了适用于Redis集群环境，也适用于任何云计算服务商提供的集群模式，例如[AWS ElastiCache集群版](http://docs.aws.amazon.com/AmazonElastiCache/latest/UserGuide/Clusters.html)、[Azure Redis Cache](https://azure.microsoft.com/en-us/services/cache/)和[阿里云（Aliyun）的云数据库Redis版](https://cn.aliyun.com/product/kvstore)。
 
 程序化配置集群的用法:
-```Java
+```java
 @Bean 
 public RedissonClient redissonClient() { 
 	Config config = new Config(); 
@@ -126,7 +126,7 @@ public RedissonClient redissonClient() {
 
 基于Redis的Redisson红锁`RedissonRedLock`对象实现了[Redlock](http://redis.cn/topics/distlock.html)介绍的加锁算法。该对象也可以用来将多个`RLock`对象关联为一个红锁，每个`RLock`对象实例可以来自于不同的Redisson实例。
 
-```Java
+```java
 RLock lock1 = redissonClient1.getLock("lock1");
 RLock lock2 = redissonClient2.getLock("lock2");
 RLock lock3 = redissonClient3.getLock("lock3"); 
@@ -144,7 +144,7 @@ lock.unlock();
 
 另外Redisson还通过加锁的方法提供了`leaseTime`的参数来指定加锁的时间。超过这个时间后锁便自动解开了。
 
-```Java
+```java
 RedissonRedLock lock = new RedissonRedLock(lock1, lock2, lock3); 
 // 给lock1，lock2，lock3加锁，如果没有手动解开的话，10秒钟后将会自动解开 
 lock.lock(10, TimeUnit.SECONDS); 

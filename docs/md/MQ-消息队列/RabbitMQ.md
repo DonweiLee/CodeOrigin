@@ -171,7 +171,7 @@ spring:
 
 #### 3、定义RabbitConfig配置类，配置Exchange、Queue、及绑定交换机。
 
-```Java
+```java
 @Configuration  
 public class RabbitmqConfig {  
     public static final String QUEUE_EMAIL = "queue_email";//email队列  
@@ -221,7 +221,7 @@ public class RabbitmqConfig {
 **生产者(mq-rabbitmq-producer)**
 为了方便测试，我直接把生产者代码放工程测试类：发送routing key是"topic.sms.email"的消息，那么mq-rabbitmq-consumer下那些监听的（与交换机(topic.exchange)绑定，并且订阅的routingkey中匹配了"topic.sms.email"规则的） 队列就会收到消息。
 
-```Java
+```java
 @SpringBootTest  
 @RunWith(SpringRunner.class)  
 public class Send {  
@@ -263,7 +263,7 @@ web管理界面： 可以看到已经创建了交换机以及queue_email、queu
 
 在SpringAmqp中，对消息的消费者进行了封装和抽象。一个JavaBean的方法，只要添加`@RabbitListener`注解，就可以成为了一个消费者。
 
-```Java
+```java
 public class ReceiveHandler {  
   
     //监听邮件队列  
