@@ -43,6 +43,7 @@
 		- RockeMQ
 	- Zookeeper
 	- [🔍ElasticSearch](/md/ElasticSearch/ElasticSearch.md)
+	- [算法](/md/算法/雪花算法.md)
 	- Linux
 	- Doker
 		- [镜像操作命令](/md/Docker/镜像操作命令.md)
