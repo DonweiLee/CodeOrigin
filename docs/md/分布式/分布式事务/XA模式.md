@@ -13,6 +13,7 @@ XA协议主要定义了事务管理器（TM）和资源管理器（RM）之间�
 第二阶段：如果各个本地事务都执行成功，则TC向各个RM发送提交的指令，各个本地事务真正提交。如果有本地事务执行不成功，则TC会向各个已经执行的RM发送回退的指令。
 
 ![](images/d39995c2ded24af18f4b59a60c39eabc.png)
+
 看到这里大家能体会到XA模式与AT模式的区别吗？
 
 我们再回顾下AT模式：
@@ -22,6 +23,7 @@ XA协议主要定义了事务管理器（TM）和资源管理器（RM）之间�
 第二阶段：如果各个本地事务都执行成功，则TC向各个RM发送删除undo log、全局行锁、before image,after image等资源。如果执行失败，通过undo log回滚事务。
 
 **两个模式的核心区别在哪儿？**
+
 那就是AT模式的RM在本地事务执行完成后就会提交事务，不会占用本地资源。而XA模式则是在所有的本地事务执行完成后，TC才发送指令让所有的RM提交事务、释放本地锁。
 
 这样的机制使得XA占用的资源多，时间长，并发下性能低。但好处是什么呢？就是强一致性，因为都是它一个人占着，不全部用玩就不放手，其一致性可想而知。因此XA模式是不会出现脏读的。
@@ -34,7 +36,7 @@ seata中实现XA模式非常简单，同AT模式一样也是无代码入侵的�
 
 唯一要调整的是将数据源代理修改为XA模式：
 
-```Java
+````Java
 @Bean("dataSource")
 public DataSource dataSource(DruidDataSource druidDataSource) {
         // DataSourceProxy for AT mode
@@ -43,7 +45,7 @@ public DataSource dataSource(DruidDataSource druidDataSource) {
         // DataSourceProxyXA for XA mode
         return new DataSourceProxyXA(druidDataSource);
 }
-```
+````
 
 # 应用场景
 
