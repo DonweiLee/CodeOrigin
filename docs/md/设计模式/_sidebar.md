@@ -1,4 +1,4 @@
-- [:octocat: 首页](/README)
+- [:octocat: 首页](README.md)
 - :memo: 目录
 	- [单例模式](/md/设计模式/单例模式.md)
 	- [代理模式](/md/设计模式/代理模式.md)

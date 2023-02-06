@@ -1,4 +1,4 @@
-- [:octocat: 首页](/README)
+- [:octocat: 首页](README.md)
 - :memo: 目录
 	- 第1章：数据类型与运算符
 		- [第1节：基本数据类型](/md/JAVA-SE/1数据类型与运算符/1-基本数据类型.md)
