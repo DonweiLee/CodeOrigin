@@ -38,6 +38,7 @@
 			- [AT模式](/md/分布式/分布式事务/AT模式.md)
 			-  [Saga模式](/md/分布式/分布式事务/Saga模式.md)
 			- [XA模式](/md/分布式/分布式事务/XA模式.md)
+		- [布隆过滤器](/md/分布式/布隆过滤器.md)
 	- MQ-消息队列
 		- [RabbitMQ](/md/MQ-消息队列/RabbitMQ.md)
 		- RockeMQ
