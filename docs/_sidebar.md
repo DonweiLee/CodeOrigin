@@ -11,6 +11,7 @@
 		- [数据库引擎](/md/MySQL/MySQL数据库存储引擎.md)
 		- [事务隔离级别](/md/MySQL/MySQL事务隔离级别.md)
 		- [索引原理](/md/MySQL/索引原理.md)
+		- [索引类型](/md/MySQL/索引类型.md)
 	- Oracle
 		- [合并语句](/md/Oracle/合并语句.md)
 		- [PLSQL](/md/Oracle/PLSQL.md)
