@@ -17,12 +17,12 @@
 		- [PLSQL](/md/Oracle/PLSQL.md)
 		- [Oracle常用函数详解](/md/Oracle/Oracle常用函数详解.md)
 	- Redis
-		- [Redis操作命令](/md/Redis/Redis操作命令.md)
-	    - [Redis精讲](/md/Redis/Redis精讲.md)
+		- [Redis基本操作命令](/md/Redis/Redis操作命令.md)
+		- [Redis精讲](/md/Redis/Redis精讲.md)
 	- Git
 	- Maven
 	- [🏭设计模式](/md/设计模式/单例模式.md)
-	- JVM虚拟机
+	- 🎰JVM虚拟机
 		- [JVM运行机制](/md/JVM虚拟机/JVM运行机制.md)
 		- [JAVA垃圾回收以及JVM参数调优](/md/JVM虚拟机/JAVA垃圾回收以及JVM参数调优.md)
 	- 并发编程
@@ -43,8 +43,8 @@
 		- RockeMQ
 	- Zookeeper
 	- [🔍ElasticSearch](/md/ElasticSearch/ElasticSearch.md)
-	- 算法
-		- [雪花算法](/md/算法/雪花算法.md)
+	- 🎈算法
+		- [❄雪花算法](/md/算法/雪花算法.md)
 	- Linux
 	- Doker
 		- [镜像操作命令](/md/Docker/镜像操作命令.md)
