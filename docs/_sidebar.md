@@ -12,6 +12,7 @@
 		- [事务隔离级别](/md/MySQL/MySQL事务隔离级别.md)
 		- [索引原理](/md/MySQL/索引原理.md)
 		- [索引类型](/md/MySQL/索引类型.md)
+		- SQL优化
 	- Oracle
 		- [合并语句](/md/Oracle/合并语句.md)
 		- [PLSQL](/md/Oracle/PLSQL.md)
