@@ -10,7 +10,7 @@
 
 ## 1.1 慢查询日志记录慢SQL
 
-如何定位慢SQL呢、我们可以通过**慢查询日志**来查看慢SQL。默认的情况下呢，MySQL数据库时不开启慢查询日志（`slow query log`）呢。所以我们需要手动把它打开。
+如何定位慢SQL呢、我们可以通过**慢查询日志**来查看慢SQL。默认的情况下呢，MySQL数据库是不开启慢查询日志（`slow query log`）的。所以我们需要手动把它打开。
 
 查看下慢查询日志配置，我们可以使用`show variables like 'slow_query_log%'`命令，如下：
 
@@ -33,7 +33,7 @@ show variables like 'long_query_time'
 
 -   `long_query_time`表示查询超过多少秒才记录到慢查询日志。
 
-**我们可以通过慢查日志，定位那些执行效率较低的SQL语句，重点关注分析。**
+**我们可以通过查慢SQL日志，定位那些执行效率较低的SQL语句，重点关注分析。**
 
 ## 1.2 explain查看分析SQL的执行计划
 
@@ -53,7 +53,9 @@ explain select * from sys_user where user_name = 'Eason';
 
 ### 1.2.1 type
 
-type表示**连接类型**，查看索引执行情况的一个重要指标。以下性能从好到坏依次：`system > const > eq_ref > ref > ref_or_null > index_merge > unique_subquery > index_subquery > range > index > ALL`
+type表示**连接类型**，查看索引执行情况的一个重要指标。以下性能从好到坏依次：
+
+`system > const > eq_ref > ref > ref_or_null > index_merge > unique_subquery > index_subquery > range > index > ALL`
 
 -   system：这种类型要求数据库表中只有一条数据，是`const`类型的一个特例，一般情况下是不会出现的。
 -   const：通过一次索引就能找到数据，一般用于主键或唯一索引作为条件，这类扫描效率极高，，速度非常快。
@@ -221,7 +223,7 @@ CREATE TABLE account (
 select id,name,balance from account where create_time> '2020-09-19' limit 100000,10;
 ```
 
-这个SQL的执行流程酱紫：
+这个SQL的执行流程如下：
 
 1.  通过普通二级索引树`idx_create_time`，过滤`create_time`条件，找到满足条件的主键`id`。
 2.  通过主键`id`，回到`id`主键索引树，找到满足记录的行，然后取出需要展示的列（回表过程）
@@ -342,7 +344,7 @@ select name,age,city from staff where city = '深圳' order by age limit 10;
 6.  前面5步已经查找到了所有`city`为深圳的数据，在`sort_buffer`中，将所有数据根据age进行排序；
 7.  按照排序结果取前10行返回给客户端。
 
-![](image/sp230214_161326.png)
+![](image/sp230214_180732.png)
 
 `sort_buffer`的大小是由一个参数控制的：`sort_buffer_size`。
 
