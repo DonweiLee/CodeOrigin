@@ -13,6 +13,7 @@
 		- [索引原理](/md/MySQL/索引原理.md)
 		- [索引类型](/md/MySQL/索引类型.md)
 		- [SQL优化](/md/MySQL/SQL优化.md)
+		- [彻底搞懂三大MySQL日志](/md/MySQL/彻底搞懂三大MySQL日志.md)
 	- Oracle
 		- [合并语句](/md/Oracle/合并语句.md)
 		- [PLSQL](/md/Oracle/PLSQL.md)
