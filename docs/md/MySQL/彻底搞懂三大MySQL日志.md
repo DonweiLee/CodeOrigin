@@ -49,7 +49,9 @@ MySQL事务中持久性就是使用**Redo Log**实现的。
 
 InnoDB 的**Redo Log File**是固定大小的。可以配置为每组4个文件，每个文件的大小是 1GB，那么**Redo Log File**可以记录4GB的操作。
 
-采用循环写入覆盖的方式，write pos记录开始写的位置，向后移动。checkpoint记录将要擦除的位置，也是向后移动。write pos到checkpoint之间的位置，是可写区域，checkpoint到write pos之间的位置是已写区域。
+采用循环写入覆盖的方式，write pos记录开始写的位置，向后移动。check point记录将要擦除的位置，也是向后移动。write pos到check point之间的位置，是可写区域，check point到write pos之间的位置是已写区域。当write pos追上check point时，会先推动check point向前移动，空出位置再记录新的日志。
+
+启动innodb的时候，不管上次是正常关闭还是异常关闭，总是会进行恢复操作。因为redo log记录的是数据页的物理变化，因此恢复的时候速度比逻辑日志(如binlog)要快很多。重启innodb时，首先会检查磁盘中数据页的LSN（逻辑序列号）位置，如果数据页的LSN小于日志中的LSN，则会从check point开始恢复。还有一种情况，在宕机前正处于check point的刷盘过程，且数据页的刷盘进度超过了日志页的刷盘进度，此时会出现数据页中记录的LSN大于日志中的LSN，这时超出日志进度的部分将不会重做，因为这本身就表示已经做过的事情，无需再重做。
 
 ![](image/sp230223_233640.png)
 
@@ -69,6 +71,14 @@ Undo Log记录的是逻辑日志，也就是SQL语句。
     
 
 MySQL事务中原子性就是使用**Undo Log**实现的。
+
+### Undo Log生命周期
+
+**事务开始之前**，将当前事务版本生成 undo log，undo log 也会产生 redo log 来保证 undo log 的可靠性。
+
+当**事务提交之后**，undo log 并不能立马被删除，而是**放入待清理的链表。**
+
+由**purge 线程**判断是否有其它事务在使用 undo 段中表的上一个事务之前的版本信息，从而决定是否可以清理 undo log 的日志空间。
 
 ### 3.2 Undo Log如何回滚到上一个版本
 
@@ -103,3 +113,13 @@ MySQL事务中原子性就是使用**Undo Log**实现的。
 ![](image/sp230223_234350.png)
 
 这就是二阶段提交的概念，先写处于prepare状态的Redo Log，事务提交后，再写处于commit状态的Redo Log。
+
+那么为什么需要两个段提交呢？redo log和binlog是两种不同的日志，就类似于分布式中的多节点提交请求，需要保证事务的一致性。redo log和binlog有一个公共字段XID，代表事务ID。当参数innodb_support_xa打开时，在执行事务的第一条SQL时候会去注册XA，根据第一条SQL的query id拼凑XID数据，然后存储在事务对象中。
+
+如果两个日志单纯的分开提交，则可能会引发一些问题，如果简单分开提交，那么对于一条更新语句执行，有两种情况：
+
+先写binlog，后写redo log：如果binlog写入了，在写redo log之前数据库宕机。那么在重启恢复的时候，通过binlog恢复了数据没问题。但是由于redo log没有写入，这个事务应该无效，也就是原库中就不应该有这条语句对应的更新。但是通过binlog恢复数据后，数据库中就多了这条更新
+
+先写redo log，后写binlog：如果redo log写入了，在写binlog之前数据库宕机。那么在重启恢复的时候，通过binlog恢复从库，那么相对于主库来说，从库就少了这条更新
+
+采取了两段提交之后，怎么做crash恢复呢？如果在写入binlog之前宕机了，那么事务需要回滚；如果事务commit之前宕机了，那么此时binlog cache中的数据可能还没有刷盘，那么验证binlog的完整性：到redo log中找到最近事务的XID，根据这个XID到binlog中去找（XID Event），如果找到了，说明在binlog中对应事务已经提交，那么提交redo log中事务即可；否则需要回滚事务。
