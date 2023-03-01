@@ -6,11 +6,17 @@
 Spring的事务传播机制有以下七种
 
 > `PROPAGATION_REQUIRED`：Spring的默认传播级别，如果上下文中存在事务则加入当前事务，如果不存在事务则新建事务执行。
+> 
 > `PROPAGATION_SUPPORTS`：如果上下文中存在事务则加入当前事务，如果没有事务则以非事务方式执行。
+> 
 > `PROPAGATION_MANDATORY`：该传播级别要求上下文中必须存在事务，否则抛出异常。
+> 
 > `PROPAGATION_REQUIRES_NEW`：该传播级别每次执行都会创建新事务，并同时将上下文中的事务挂起，执行完当前线程后再恢复上下文中事务。（子事务的执行结果不影响父事务的执行和回滚）
+> 
 > `PROPAGATION_NOT_SUPPORTED`：当上下文中有事务则挂起当前事务，执行完当前逻辑后再恢复上下文事务。（降低事务大小，将非核心的执行逻辑包裹执行。）
+> 
 > `PROPAGATION_NEVER`：该传播级别要求上下文中不能存在事务，否则抛出异常。
+> 
 > `PROPAGATION_NESTED`：嵌套事务，如果上下文中存在事务则嵌套执行，如果不存在则新建事务。（save point概念）
 
 看完这七种是不是云里雾里？那就对了！坦白说，这七种你记得住，其实也没多大意义，记得住多半也是背下来的。其中`PROPAGATION_REQUIRED`这种默认的情况，是我们用得最多的，基本覆盖90%的情况,也就是大家常见的，一起回滚的情况。还有一个是`PROPAGATION_REQUIRES_NEW`。基本你把这两个掌握了，应对95%的情况一点儿问题都没有，如果还有问题，你再来查这七种，找到你合适的。
@@ -211,7 +217,7 @@ org.springframework.transaction.UnexpectedRollbackException: Transaction rolled 
 我们重点解析案例二和案例三的情况。我们再把那两个事务传播机制的意思来解读一下：
 
 > `PROPAGATION_REQUIRED`：Spring的默认传播级别，如果上下文中存在事务则加入当前事务，如果不存在事务则新建事务执行。
-
+> 
 > `PROPAGATION_REQUIRES_NEW`：该传播级别每次执行都会创建新事务，并同时将上下文中的事务挂起，执行完当前线程后再恢复上下文中事务。
 
 首先来看案例二，执行`Example2`方法的时候，由上文得知，将开启一个事务，再执行到`required`方法时，此时，因为用得的默认的隔离级别，因此，这个时候，会加入到刚才的事务之中，然后`required`方法中，出现了异常，我们来看
