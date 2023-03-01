@@ -1,5 +1,8 @@
 - :octocat: 目录
 	- [☕JAVA基础](/md/JAVA-SE/1数据类型与运算符/1-基本数据类型)
+	- Spring
+		- [Spring如何解决循环依赖](/md/Spring/Spring如何解决循环依赖.md)
+		- [Spring的事务传播机制](/md/Spring/Spring的事务传播机制.md)
 	- Spring Boot
 	- Spring Cloud
 	- MyBatis Plus
