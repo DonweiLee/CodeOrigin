@@ -34,6 +34,7 @@
 		- [Java线程池](/md/并发编程/Java线程池.md)
 		- [@Async注解的使用](/md/并发编程/SpringBoot配置ThreadPoolTaskExecutor线程池.md)
 		- [锁升级机制](/md/并发编程/锁升级机制.md)
+		- [ThreadLocal为什么会导致内存泄漏](/md/并发编程/ThreadLocal为什么会导致内存泄漏.md)
 	- 分布式
 		- [Redis分布式锁](/md/分布式/Redis分布式锁.md)
 		- [分布式之消息队列](/md/分布式/分布式之消息队列.md)
