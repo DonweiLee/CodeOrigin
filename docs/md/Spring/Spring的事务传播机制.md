@@ -187,7 +187,7 @@ org.springframework.transaction.UnexpectedRollbackException: Transaction rolled 
 
 ### 原理！
 
-这四个案例，经过肥朝精心挑选，只要你把这四个案例和原理弄熟，再复杂的各种try模型下，事务是否回滚，你都清清楚楚。所以你以为叫你关注肥朝的公众号是害你吗？**`是爱你啊老哥！`**
+这四个案例，只要你把这四个案例和原理弄熟，再复杂的各种try模型下，事务是否回滚，你都清清楚楚。
 
 我们先来看看`@Transactional`的核心方法
 
