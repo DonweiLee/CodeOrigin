@@ -25,8 +25,9 @@ public class FinalVal {
 	...
 }
 ````
+
 - final方法示例：
-````java
+```java
 public class FinalMethod {
 	public final void foo() { //foo方法为final方法，子类不能覆盖
 	}
@@ -35,7 +36,7 @@ class FinalMethodSub extends FinalMethod {
 	public void foo() { // 编译器报错，试图覆盖final方法！
 	}
 }
-````
+```
 
 ## 3. final类
 - 如果将某个类修饰为final，则说明该类无法被继承，一般语法：
@@ -45,12 +46,10 @@ class FinalMethodSub extends FinalMethod {
 }
 ````
 - final类示例：
-````java
+```java
 public final class FinalClass { // FinalClass类为最终类，不能被继承
-
 }
 class FinalClassSub extends FinalClass { //报错，试图继承final类！
-
 }
-````
+```
 - Java中有一个最常用的final类：java.lang.String

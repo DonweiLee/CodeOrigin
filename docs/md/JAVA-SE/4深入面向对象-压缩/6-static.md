@@ -128,7 +128,7 @@ public class StaticTmporTest {
 ## 7. this为什么不能在static方法中使用
 - 之所以在非静态方法中可以使用this，是因为非静态方法参数传递时，有一个隐式参数this，这个this就是调用该方法的对象本身比如：
 ````java
-Object 0 = new Object();
+Object o = new Object();
 o.toString();
 ````
 - 实际上是有参数传递的toString(Object this),且o == this这样在非静态方法中就可以通过this来得到调用对象的其他成员和方法，私有成员的也行
