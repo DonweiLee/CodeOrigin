@@ -4,6 +4,7 @@
 		- [Spring如何解决循环依赖](/md/Spring/Spring如何解决循环依赖.md)
 		- [Spring的事务传播机制](/md/Spring/Spring的事务传播机制.md)
 	- Spring Boot
+		- AOP面向切面编程
 	- Spring Cloud
 	- MyBatis Plus
 		- [mybatis-plus的使用（入门）](/md/MyBatis-Plus/mybatis-plus的使用(入门).md)
@@ -17,6 +18,7 @@
 		- [索引类型](/md/MySQL/索引类型.md)
 		- [SQL优化](/md/MySQL/SQL优化.md)
 		- [彻底搞懂三大MySQL日志](/md/MySQL/彻底搞懂三大MySQL日志.md)
+		- [为什么要分库分表](/md/MySQL/为什么要分库分表.md)
 	- Oracle
 		- [合并语句](/md/Oracle/合并语句.md)
 		- [PLSQL](/md/Oracle/PLSQL.md)
