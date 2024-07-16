@@ -94,4 +94,4 @@ sudo systemctl status nginx.service
 
 ### 注意事项
 
-- 1024以下端口需root权限启动，如果nginx是通过root权限启动，需要静态文件所在目录加入root用户组
+1024以下端口需root权限启动，如果nginx是通过root权限启动，需要静态文件所在目录加入root用户组
