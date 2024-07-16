@@ -56,6 +56,10 @@
 	- 🎈算法
 		- [❄雪花算法](/md/算法/雪花算法.md)
 	- Linux
+		- [JDK安装](/md/运维部署/JDK安装.md)
+		- [Redis安装](/md/运维部署/Redis安装.md)
+		- [Nginx安装](/md/运维部署/Nginx安装.md)
+		- [防火墙设置](/md/运维部署/防火墙设置.md)
 	- Doker
 		- [镜像操作命令](/md/Docker/镜像操作命令.md)
 		- [容器操作命令](/md/Docker/容器操作命令.md)
