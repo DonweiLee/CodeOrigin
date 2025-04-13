@@ -87,7 +87,7 @@ public static ExecutorService newFixedThreadPool(int nThreads) {
     return new ThreadPoolExecutor(nThreads, nThreads, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue<Runnable>());
 }
 ```
-newFixedThreadPool指定常驻线程数，线程池中的线程数是固定的，但是由于使用了阻塞`new LinkedBlockingQueue<Runnable>()`，默认最大值长度为Integer.MAX_VALUE（即2 147 483 647），现实业务场景中几乎不会用到这么大的容量，因此如果LinkedBlockingQueue没有设置大小，可以将其视为无界队列。newFixedThreadPool使用无界队列，没有拒绝策略，如果线程等待太多会导致LinkedBlockingQueue队列长度十分长，会导致JVM的OMM。
+newFixedThreadPool指定常驻线程数，线程池中的线程数是固定的，但是由于使用了阻塞`new LinkedBlockingQueue<Runnable>()`，默认最大值长度为Integer.MAX_VALUE（即2 147 483 647），现实业务场景中几乎不会用到这么大的容量，因此如果LinkedBlockingQueue没有设置大小，可以将其视为无界队列。newFixedThreadPool使用无界队列，没有拒绝策略，如果线程等待太多会导致LinkedBlockingQueue队列长度十分长，会导致JVM的OOM。
 
 ### 1.2 newSingleThreadExecutor线程池
 ```java
@@ -95,7 +95,7 @@ public static ExecutorService newSingleThreadExecutor() {
     return new FinalizableDelegatedExecutorService(new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue<Runnable>()));
 }
 ```
-newSingleThreadExecutor指定常驻线程数为1，线程池中的线程数是固定的1，但是由于使用了`new LinkedBlockingQueue<Runnable>()`，默认最大值长度为Integer.MAX_VALUE（即2 147 483 647），现实业务场景中几乎不会用到这么大的容量，因此如果LinkedBlockingQueue没有设置大小，可以将其视为无界队列。newSingleThreadExecutor使用无界队列，没有拒绝策略，如果线程等待太多会导致LinkedBlockingQueue队列长度十分长，会导致JVM的OMM。
+newSingleThreadExecutor指定常驻线程数为1，线程池中的线程数是固定的1，但是由于使用了`new LinkedBlockingQueue<Runnable>()`，默认最大值长度为Integer.MAX_VALUE（即2 147 483 647），现实业务场景中几乎不会用到这么大的容量，因此如果LinkedBlockingQueue没有设置大小，可以将其视为无界队列。newSingleThreadExecutor使用无界队列，没有拒绝策略，如果线程等待太多会导致LinkedBlockingQueue队列长度十分长，会导致JVM的OOM。
 
 ### 1.3 newCachedThreadPool线程池
 ```java

@@ -8,7 +8,7 @@
 - java.net.ServerSocket类中的构造方法和常用方法：
 ![](image/sp220405_174631.png)
 - 使用Socket与ServerSocket进行TCP协议通讯编程：
-````java
+```java
 // 客户端部分代码
 public class ClientSocketTest {
 	public static void main(String[] args) {
@@ -29,16 +29,17 @@ public class ClientSocketTest {
 		}
 	}
 }
+```
 
-````
-````
+```
 运行结果：
 	你好，服务器，我是客户端
 	Server:你好，客户端，我是服务器
 	你在干什么呢，服务器？
 	Server:我在监听你的请求啊，哈哈哈
-````
-````java
+```
+
+```java
 // 服务端部分代码
 public class ServerSocketTest {
 	public static void main(String[] args) {
@@ -61,15 +62,16 @@ public class ServerSocketTest {
 		}
 	}
 }
-````
-````
+```
+
+```
 运行结果：
 	服务器启动成功
 	Client:你好，服务器，我是客户端
 	你好，客户端，我是服务器
 	Client:你在干什么呢，服务器？
 	我在监听你的请求啊，哈哈哈
-````
+```
 
 ## 2. TCP通讯线程特性
 - 基于TCP协议的通讯，客户端和服务器端都使用Socket对象获取输入流和输出流；使用IO流对象读写数据进行通讯；

@@ -39,10 +39,11 @@ public class ReferenceCountingGC {
 主流的商用程序语言C#、java和Lisp都使用根搜素算法进行内存管理。
 
 在java语言中，可作为GC Root的对象包括以下几种对象：
-	a. java虚拟机栈(栈帧中的本地变量表)中的引用的对象。
-	b.方法区中的类静态属性引用的对象。
-	c.方法区中的常量引用的对象。
-	d.本地方法栈中JNI本地方法的引用对象。
+
+1.  java虚拟机栈(栈帧中的本地变量表)中的引用的对象。
+2. 方法区中的类静态属性引用的对象。
+3. 方法区中的常量引用的对象。
+4. 本地方法栈中JNI本地方法的引用对象。
 
 ![](image/sp220411_205840.png)
 
@@ -51,12 +52,14 @@ java方法区在Sun HotSpot虚拟机中被称为永久代，很多人认为该�
 判断废弃常量的方法：如果常量池中的某个常量没有被任何引用所引用，则该常量是废弃常量。
 
 判断无用的类：
-	(1)该类的所有实例都已经被回收，即java堆中不存在该类的实例对象。
-	(2)加载该类的类加载器已经被回收。
-	(3)该类所对应的java.lang.Class对象没有任何地方被引用，无法在任何地方通过反射机制访问该类的方法。
+```
+(1)该类的所有实例都已经被回收，即java堆中不存在该类的实例对象。
+(2)加载该类的类加载器已经被回收。
+(3)该类所对应的java.lang.Class对象没有任何地方被引用，无法在任何地方通过反射机制访问该类的方法。
+```
 
 ### 2.3 标记-清除算法
-最基础的垃圾收集算法，算法分为“标记”和“清除”两个阶段：该算法首先从根集合进行扫描，对存活的对象进行标记，标记完毕后，未被标记的对象并进行回收，如下图所示。
+最基础的垃圾收集算法，算法分为“标记”和“清除”两个阶段：该算法首先从根集合进行扫描，对存活的对象进行标记，标记完毕后，对未被标记的对象进行回收，如下图所示。
 
 ![](image/sp220411_211825.png)
 
@@ -615,3 +618,131 @@ c,也可以通过增加 -XX:ConcGCThreads 选项的值来增加并行标记线�
 -XX:+CMSIncrementalMode：设置为增量模式。适用于单CPU情况。
 
 -XX:+ParallelGCThreads=n：设置并发收集器年轻代收集方式为并行收集时，使用的CPU数。并行收集线程数。
+
+## 五、案例分析
+自己在开发标签推荐项目的时候遇到一个问题就是系统时不时的出现请求毛刺的问题。下面是一台机器上访问时候情况。
+
+![](image/sp250221_001525.png)
+
+通过打印出程序运行的jvm配置
+
+![](image/sp250221_001610.png)
+
+打印出堆栈信息
+
+![](image/sp250221_001646.png)
+![](image/sp250221_001702.png)
+![](image/sp250221_001720.png)
+
+打印出GC信息：
+
+![](image/sp250221_001739.png)
+
+- 通过jvm分析，其中一个问题是surviveRatio配置过大，导致全部空间都在eden区，而且MaxTenuringThreshold=0 导致minor gc一次垃圾就进入old区，虽然在相同空间下minorgc次数少了，但是系统偶尔会出现明显的毛刺点，这些毛刺点是因为对象生存周期为0，只要有一次minor gc则会进入old区，虽然每次很小，但是一旦触发full gc则会导致毛刺点的出现。
+- 通过jmap与jstat对堆栈信息以及垃圾回收问题定位将surviveRatio调到3 并将maxtenuringthreshold增大提高对象在新生代的生存时间，因为对象生存周期比较短，从后期效果看，full gc几乎没有，毛刺点减少
+以下是gc情况
+
+![](image/sp250221_001817.png)
+
+通过jvm调优，原系统稳定性大大提高（同时系统也做了其他方面的优化）
+
+以下是优化后的效果图：
+
+![](image/sp250221_001837.png)
+
+### 5.1  JVM常用监控工具
+**jstack** -- 如果Java程序崩溃生成core文件，jstack工具可以用来获得core文件的Java stack和native stack的信息，从而可以轻松地知道java程序是如何崩溃和在程序何处发生问题。另外，jstack工具还可以附属到正在运行的java程序中，看到当时运行的java程序的java stack和native stack的信息。
+
+**jconsole** – jconsole是基于Java Management Extensions (JMX)的实时图形化监测工具，这个工具利用了内建到JVM里面的JMX指令来提供实时的性能和资源的监控，包括了Java 程序的内存使用，Heap size, 线程的状态，类的分配状态和空间使用等等。
+
+**jinfo** – jinfo可以从core文件里面知道崩溃的Java应用程序的配置信息，目前只有在Solaris和linux的JDK版本里面才有。
+
+观察运行中的java程序的运行环境参数：参数包括Java System属性和JVM命令行参数
+
+实例：jinfo 2083
+
+其中2083就是java进程id号，可以用jps得到这个id号。
+
+**jmap** – jmap 可以从core文件或进程中获得内存的具体匹配情况，包括Heap size, Perm size等等，目前只有在Solaris和Linux的JDK版本里面才有。
+
+观察运行中的jvm物理内存的占用情况。
+
+参数如下：
+
+-heap ：打印jvm heap的情况
+
+-histo： 打印jvm heap的直方图。其输出信息包括类名，对象数量，对象占用大小。
+
+-histo：live ： 同上，但是只答应存活对象的情况
+
+-permstat： 打印permanent generation heap情况
+
+命令使用：
+
+jmap -heap 2083
+
+可以观察到New Generation（Eden Space，From Space，To Space）,tenured generation,Perm Generation的内存使用情况
+
+jmap -histo 2083 ｜ jmap -histo:live 2083
+
+可以观察heap中所有对象的情况（heap中所有生存的对象的情况）。包括对象数量和所占空间大小。
+
+  
+
+**jdb** – jdb 用来对core文件和正在运行的Java进程进行实时地调试，里面包含了丰富的命令帮助您进行调试，它的功能和Sun studio里面所带的dbx非常相似，但 jdb是专门用来针对Java应用程序的。
+
+  
+
+**jstat** – jstat利用了JVM内建的指令对Java应用程序的资源和性能进行实时的命令行的监控，包括了对Heap size和垃圾回收状况的监控等等。
+
+这是jdk命令中比较重要，也是相当实用的一个命令，可以观察到classloader，compiler，gc相关信息
+
+具体参数如下：
+
+-class：统计class loader行为信息
+
+-compile：统计编译行为信息
+
+-gc：统计jdk gc时heap信息
+
+-gccapacity：统计不同的generations（不知道怎么翻译好，包括新生区，老年区，permanent区）相应的heap容量情况
+
+-gccause：统计gc的情况，（同-gcutil）和引起gc的事件
+
+-gcnew：统计gc时，新生代的情况
+
+-gcnewcapacity：统计gc时，新生代heap容量
+
+-gcold：统计gc时，老年区的情况
+
+-gcoldcapacity：统计gc时，老年区heap容量
+
+-gcpermcapacity：统计gc时，permanent区heap容量
+
+-gcutil：统计gc时，heap情况
+
+-printcompilation：不知道干什么的，一直没用过。
+
+一般比较常用的几个参数是：
+
+jstat -class 2083 1000 10 （每隔1秒监控一次，一共做10次）
+
+  
+
+**jps** – jps是用来查看JVM里面所有进程的具体状态, 包括进程ID，进程启动的路径等等。
+
+实例：
+
+jps
+
+列出本机所有的jvm实例
+
+jps 192.168.0.77
+
+列出远程服务器192.168.0.77机器所有的jvm实例，采用rmi协议，默认连接端口为1099（前提是远程服务器提供jstatd服务）
+
+  
+
+**jstatd** 启动jvm监控服务。它是一个基于rmi的应用，向远程机器提供本机jvm应用程序的信息。默认端口1099。
+
+实例：jstatd -J-Djava.security.policy=my.policy

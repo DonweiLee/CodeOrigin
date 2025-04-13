@@ -1,16 +1,37 @@
 - :octocat: 目录
 	- [☕JAVA基础](/md/JAVA-SE/1数据类型与运算符/1-基本数据类型)
-	- Spring
+	- **JAVA进阶**
+		- [JDK8新特性](/md/JAVA-SE进阶/JDK8新特性.md)
+		- [Java SPI机制详解](/md/JAVA-SE进阶/Java-SPI机制详解.md)
+	- **Spring**
+		- [Bean生命周期](/md/Spring/Bean生命周期.md)
 		- [Spring如何解决循环依赖](/md/Spring/Spring如何解决循环依赖.md)
 		- [Spring的事务传播机制](/md/Spring/Spring的事务传播机制.md)
-	- Spring Boot
-		- AOP面向切面编程
-	- Spring Cloud
-	- MyBatis Plus
+	- **Spring Boot**
+		- [自动装配原理](/md/SpringBoot/SpringBoot自动装配原理.md)
+		- [AOP面向切面编程](/md/SpringBoot/AOP面向切面编程.md)
+	- **Spring Cloud**
+		- 服务的注册与发现（Eureka）
+		- 服务消费（rest+ribbon）
+		- 服务消费（Feign）
+		- 断路器（Hystrix）
+		- 路由网关（zuul）
+		- 分布式配置中心（Spring Cloud Config）
+		- 消息总线（Spring Cloud Bus）
+	- **[Spring Cloud Alibaba](https://sca.aliyun.com/)**
+		- [使用Nacos作为服务注册发现组件](https://blog.csdn.net/forezp/article/details/90142744)
+		- [使用Nacos作为配置中心](https://blog.csdn.net/forezp/article/details/90729945)
+		- [Sentinel的使用](https://blog.csdn.net/forezp/article/details/93140393)
+		- OpenFeign
+		- Spring Cloud Gateway
+		- Seata分布式事务框架
+		- 分布式定时任务（Spring Scheduling Tasks）
+	- **MyBatis Plus**
 		- [mybatis-plus的使用（入门）](/md/MyBatis-Plus/mybatis-plus的使用(入门).md)
 		- [mybatis-plus的使用（进阶）](/md/MyBatis-Plus/mybatis-plus的使用(进阶).md)
-	- Dubbo
-	- Mysql
+	- **Dubbo**
+		- [RPC原理](/md/SpringCloud/RPC原理详解.md)
+	- **Mysql**
 		- [三范式](/md/MySQL/三范式.md)
 		- [数据库引擎](/md/MySQL/MySQL数据库存储引擎.md)
 		- [事务隔离级别](/md/MySQL/MySQL事务隔离级别.md)
@@ -19,25 +40,32 @@
 		- [SQL优化](/md/MySQL/SQL优化.md)
 		- [彻底搞懂三大MySQL日志](/md/MySQL/彻底搞懂三大MySQL日志.md)
 		- [为什么要分库分表](/md/MySQL/为什么要分库分表.md)
-	- Oracle
+	- **Oracle**
 		- [合并语句](/md/Oracle/合并语句.md)
 		- [PLSQL](/md/Oracle/PLSQL.md)
 		- [Oracle常用函数详解](/md/Oracle/Oracle常用函数详解.md)
-	- Redis
+	- **Redis**
 		- [Redis基本操作命令](/md/Redis/Redis操作命令.md)
 		- [Redis精讲](/md/Redis/Redis精讲.md)
-	- Git
-	- Maven
-	- [🏭设计模式](/md/设计模式/单例模式.md)
-	- 🎰JVM虚拟机
+		- [数据库和缓存双写一致性方案解析](/md/Redis/数据库和缓存双写一致性方案解析.md)
+		-  [AOF持久化是怎么实现的](/md/Redis/AOF持久化是怎么实现的.md)
+		-  [RDB快照是怎么实现的](/md/Redis/RDB快照是怎么实现的.md)
+		- [Redis大Key对持久化有什么影响](/md/Redis/Redis大Key对持久化有什么影响.md)
+		- [Redis实现简单限流](/md/Redis/Redis实现简单限流.md)
+		- [Redis实现漏斗限流](/md/Redis/Redis实现漏斗限流.md)
+	- **Git**
+	- **Maven**
+	- **[🏭设计模式](/md/设计模式/单例模式.md)**
+	- **🎰JVM虚拟机**
 		- [JVM运行机制](/md/JVM虚拟机/JVM运行机制.md)
 		- [JAVA垃圾回收以及JVM参数调优](/md/JVM虚拟机/JAVA垃圾回收以及JVM参数调优.md)
-	- 并发编程
+		- [什么是双亲委派](/md/JVM虚拟机/双亲委派机制.md)
+	- **并发编程**
 		- [Java线程池](/md/并发编程/Java线程池.md)
 		- [@Async注解的使用](/md/并发编程/SpringBoot配置ThreadPoolTaskExecutor线程池.md)
 		- [锁升级机制](/md/并发编程/锁升级机制.md)
 		- [ThreadLocal为什么会导致内存泄漏](/md/并发编程/ThreadLocal为什么会导致内存泄漏.md)
-	- 分布式
+	- **分布式**
 		- [Redis分布式锁](/md/分布式/Redis分布式锁.md)
 		- [分布式之消息队列](/md/分布式/分布式之消息队列.md)
 		- 分布式事务
@@ -48,20 +76,24 @@
 			-  [Saga模式](/md/分布式/分布式事务/Saga模式.md)
 			- [XA模式](/md/分布式/分布式事务/XA模式.md)
 		- [布隆过滤器](/md/分布式/布隆过滤器.md)
-	- MQ-消息队列
+	- **MQ-消息队列**
 		- [RabbitMQ](/md/MQ-消息队列/RabbitMQ.md)
 		- RockeMQ
-	- Zookeeper
-	- [🔍ElasticSearch](/md/ElasticSearch/ElasticSearch.md)
-	- 🎈算法
+	- **Zookeeper**
+		- [Zookeeper选举原理](/md/Zookeeper/Zookeeper选举原理.md)
+	- **[🔍ElasticSearch](/md/ElasticSearch/ElasticSearch.md)**
+	- **🎈算法**
 		- [❄雪花算法](/md/算法/雪花算法.md)
-	- Linux
+	- **Linux**
 		- [JDK安装](/md/运维部署/JDK安装.md)
 		- [Redis安装](/md/运维部署/Redis安装.md)
 		- [Nginx安装](/md/运维部署/Nginx安装.md)
 		- [防火墙设置](/md/运维部署/防火墙设置.md)
-	- Doker
+	- **Docker**
 		- [镜像操作命令](/md/Docker/镜像操作命令.md)
 		- [容器操作命令](/md/Docker/容器操作命令.md)
-	- K8s
-	- Hadoop生态
+	- **Nginx**
+		- [Nginx负载均衡算法](/md/Nginx/Nginx负载均衡算法.md)
+	- 场景设计
+		- [秒杀场景设计](/md/场景设计/如何设计秒杀场景实现高并发防止超卖.md)
+		- [使用JWT实现单点登录](/md/场景设计/使用JWT实现单点登录.md)
