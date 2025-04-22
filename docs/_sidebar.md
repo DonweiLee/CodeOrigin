@@ -40,6 +40,7 @@
 		- [SQL优化](/md/MySQL/SQL优化.md)
 		- [彻底搞懂三大MySQL日志](/md/MySQL/彻底搞懂三大MySQL日志.md)
 		- [为什么要分库分表](/md/MySQL/为什么要分库分表.md)
+		- [MySQL千万级大表如何进行数据清理](/md/MySQL/MySQL千万级大表如何进行数据清理.md)
 	- **Oracle**
 		- [合并语句](/md/Oracle/合并语句.md)
 		- [PLSQL](/md/Oracle/PLSQL.md)
