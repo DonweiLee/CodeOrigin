@@ -108,6 +108,34 @@ public class KafkaAutoConfiguration {
 
 所以`spring.factories`里面并不是所有的`bean`都会装配到`IOC`容器中，只会按需配置对应的`bean`。
 
+## 如何实现一个Starter
+
+光说不练假把式，现在就来撸一个 starter，实现自定义线程池
+
+第一步，创建`threadpool-spring-boot-starter`工程
+
+![](image/1ff0ebe7844f40289eb60213af72c5a6~tplv-k3u1fbpfcp-watermark.png)
+
+第二步，引入 Spring Boot 相关依赖
+
+![](image/5e14254276604f87b261e5a80a354cc0~tplv-k3u1fbpfcp-watermark.png)
+
+第三步，创建`ThreadPoolAutoConfiguration`
+
+![](image/1843f1d12c5649fba85fd7b4e4a59e39~tplv-k3u1fbpfcp-watermark.png)
+
+第四步，在`threadpool-spring-boot-starter`工程的 resources 包下创建`META-INF/spring.factories`文件
+
+![](image/97b738321f1542ea8140484d6aaf0728~tplv-k3u1fbpfcp-watermark.png)
+
+最后新建工程引入`threadpool-spring-boot-starter`
+
+![](image/edcdd8595a024aba85b6bb20d0e3fed4~tplv-k3u1fbpfcp-watermark.png)
+
+测试通过！！！
+
+![](image/9a265eea4de742a6bbdbbaa75f437307~tplv-k3u1fbpfcp-watermark.png)
+
 # 总结
 
 - `Spring Boot`自动配置原理
